@@ -3,7 +3,18 @@
 import {NodeClock} from '../engine/sim.js';
 import {generateKeyPairSync,sign,verify,createHash,randomUUID} from 'node:crypto';
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
-const stable=x=>JSON.stringify(x,Object.keys(x).sort());
+// v1 is deliberately flat. Match FlowShield's Python verifier without changing
+// the signed bytes of existing well-formed v1 receipts.
+const textFields=['schema','repository','commit','run','action','nonce','previous','clock_id','observed_at_utc'];
+const numberFields=['tau','coordinate_t','phase_time','lapse'];
+function stable(x) {
+ const keys=Object.keys(x).sort();
+ if(keys.length!==textFields.length+numberFields.length ||
+    !textFields.every(k=>Object.hasOwn(x,k)&&typeof x[k]==='string'&&x[k].isWellFormed()) ||
+    !numberFields.every(k=>Object.hasOwn(x,k)&&Number.isFinite(x[k])&&(!Number.isInteger(x[k])||Number.isSafeInteger(x[k]))))
+  throw Error('invalid clock receipt encoding');
+ return JSON.stringify(x,keys);
+}
 const sha=x=>createHash('sha256').update(x).digest('hex');
 export function issue({repository,commit,run,action,privateKey,clock=new NodeClock(),coordinateDt=1,nonce=randomUUID(),previous='0'.repeat(64)}){
  if(!repository||!commit||!run||!action||!privateKey||!(coordinateDt>0))throw Error('missing binding');
