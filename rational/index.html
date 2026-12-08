@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0d0b">
+<title>Rational dial · The Quantum Clock</title>
+<link rel="canonical" href="https://nicholaskouns-create.github.io/Time/rational/">
+<meta name="description" content="The Quantum Clock's period, hand and signed time as exact fractions: π enclosed by Euler's nested brackets, every clock reading a certified rational interval, every signed tick free of number formatting.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Quantum Clock">
+<meta property="og:title" content="Rational dial · The Quantum Clock">
+<meta property="og:description" content="The Quantum Clock's period, hand and signed time as exact fractions, with π enclosed by Euler's nested brackets.">
+<meta property="og:url" content="https://nicholaskouns-create.github.io/Time/rational/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--ground:#0b0d0b;--slab:#111511;--slab-2:#171c17;--rule:#273027;--ink:#ebe5d2;--ink-2:#b4af9d;--ink-3:#7f8375;--gold:#e3bf66;--gold-soft:rgba(227,191,102,.15);--gold-line:rgba(227,191,102,.5);--verd:#7fd3a8;--verd-soft:rgba(127,211,168,.13);--rose:#d98c7a;
+  --serif:"EB Garamond","STIX Two Text",Garamond,"Iowan Old Style","Times New Roman",serif;--mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--ground)}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 1.1875rem/1.55 var(--serif);-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+sub{font-size:.68em;line-height:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{padding:clamp(24px,4vw,44px) 0 8px}
+.crumb{font:500 .72rem/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.crumb a{text-decoration:none}
+h1{margin:18px 0 6px;font:500 clamp(2.75rem,9vw,4.6rem)/1 var(--serif);letter-spacing:-.01em}
+.lead{max-width:62ch;margin:0;color:var(--ink-2);font-size:clamp(1.2rem,3.2vw,1.4rem)}
+section.band{margin:26px 0;padding:clamp(18px,3vw,28px);background:var(--slab);border:1px solid var(--rule);border-radius:16px}
+.eyebrow{font:500 .72rem/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+h2{margin:6px 0 10px;font:500 clamp(1.6rem,4.6vw,2.2rem)/1.15 var(--serif)}
+p.prose{max-width:66ch;margin:0 0 14px;color:var(--ink-2)}
+.m{font-family:var(--serif);font-style:italic;color:var(--ink)}
+.controls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin:6px 0 14px}
+label.f{display:grid;gap:6px;font:500 .8rem/1.3 var(--mono);letter-spacing:.04em;color:var(--ink-3)}
+input,select{background:var(--ground);color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:9px 12px;font:500 1rem/1.2 var(--mono);min-width:7.5em}
+input:focus,select:focus{outline:none;border-color:var(--gold-line);box-shadow:0 0 0 3px var(--gold-soft)}
+input[type=range]{padding:0;min-width:180px;accent-color:var(--gold)}
+button{appearance:none;border:1px solid var(--gold-line);background:var(--gold-soft);color:var(--gold);border-radius:999px;padding:9px 16px;font:500 .82rem/1 var(--mono);letter-spacing:.08em;cursor:pointer}
+button:hover{background:rgba(227,191,102,.24)}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:4px 16px;align-items:baseline;padding:10px 12px;background:var(--slab-2);border:1px solid var(--rule);border-radius:10px}
+.row .k{font:500 .8rem/1.35 var(--mono);letter-spacing:.02em;color:var(--ink-3)}
+.row .v{font:400 .92rem/1.45 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.row .v small{display:block;color:var(--ink-3);font-size:.8rem}
+.row.ok .v{color:var(--verd)}
+.row.gold .v{color:var(--gold)}
+.note{margin:12px 0 0;font:400 .84rem/1.5 var(--mono);color:var(--ink-3)}
+pre{margin:0;padding:12px;background:var(--ground);border:1px solid var(--rule);border-radius:10px;font:400 .8rem/1.5 var(--mono);color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere}
+footer{padding:18px 0 44px;font:400 .84rem/1.6 var(--mono);color:var(--ink-3)}
+@media (max-width:620px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../">The Quantum Clock</a> · Rational dial</div>
+  <h1>Rational dial</h1>
+  <p class="lead">The clock's period, its hand and its signed time as exact fractions. π never enters as a float: it is enclosed by Euler's nested brackets, and every reading below is an interval of reduced fractions.</p>
+</header>
+
+<section class="band" aria-labelledby="pi-h">
+  <div class="eyebrow">E0 · exact</div>
+  <h2 id="pi-h">π, as exactly as you need it</h2>
+  <p class="prose"><span class="m">π = 2(1 + 1/3(1 + 2/5(1 + 3/7(1 + ⋯))))</span>. Stopping the nesting at depth <i>n</i> gives the lower bracket <span class="m">Lₙ</span>; the upper bracket is <span class="m">Uₙ = Lₙ + 4tₙ₊₁</span>, and each enclosure is less than half as wide as the one before. The brackets, their nesting and the width bound are compiled in Lean and Coq; the identity <span class="m">2∑tₖ = π</span> is the integral argument.</p>
+  <div class="controls">
+    <label class="f">Depth n <input id="depth" type="range" min="0" max="200" value="47"></label>
+    <span class="note" id="depthOut" style="margin:0">n = 47</span>
+  </div>
+  <div class="rows" id="piRows"></div>
+</section>
+
+<section class="band" aria-labelledby="period-h">
+  <div class="eyebrow">E0 · exact</div>
+  <h2 id="period-h">The period</h2>
+  <p class="prose">One turn of the hand takes <span class="m">T = 2π/ω</span>. Set ω as a fraction and the period is bracketed through π; set the period itself and ω carries the π instead. The engine's own default is a period of 8, one Matrix gate word per unit of time; the precision certificate runs at ω = 2, where one turn takes exactly π.</p>
+  <div class="controls">
+    <label class="f">Parametrize by <select id="mode"><option value="omega">ω (a fraction)</option><option value="period" selected>period P (a fraction)</option></select></label>
+    <label class="f">Value <input id="param" value="8" spellcheck="false" autocomplete="off"></label>
+    <button id="periodBtn" type="button">Compute</button>
+  </div>
+  <div class="rows" id="periodRows"></div>
+</section>
+
+<section class="band" aria-labelledby="run-h">
+  <div class="eyebrow">E1 · computed · the real NodeClock</div>
+  <h2 id="run-h">Run the clock, read it exactly</h2>
+  <p class="prose">The engine advances in floating point, as it always has. Every double it returns is exactly a fraction <span class="m">p/2ᵏ</span>, so its proper time and hand angle convert to exact fractions without rounding, and the hand's position in turns becomes a certified interval.</p>
+  <div class="controls">
+    <label class="f">Coordinate time t <input id="dt" value="1" spellcheck="false" autocomplete="off"></label>
+    <button id="runBtn" type="button">Advance the clock</button>
+  </div>
+  <div class="rows" id="runRows"></div>
+  <p class="note">Both turn readings are certified intervals around the engine's own doubles. Where they differ, at the scale of 10⁻¹⁶, the difference is the engine's floating-point arithmetic, which the exact readout now makes visible.</p>
+</section>
+
+<section class="band" aria-labelledby="tick-h">
+  <div class="eyebrow">E1 · computed · signed in this browser</div>
+  <h2 id="tick-h">Signed time without number formatting</h2>
+  <p class="prose">Schema <code>e47-signed-tick-v2</code> carries τ, t, phase time and lapse as reduced fractions. The signed bytes then contain no numbers at all, so a verifier in any language reproduces the digest exactly; version 1, with decimals, disagreed between JavaScript and Python at <span class="m">t = 10⁻⁷</span>.</p>
+  <div class="controls"><button id="tickBtn" type="button">Sign a v2 tick for the last reading</button></div>
+  <div class="rows" id="tickRows"></div>
+  <pre id="tickBody" hidden></pre>
+</section>
+
+<footer>
+  <a href="../">The Quantum Clock</a> · <a href="../dial/">A Dial of Forty-Seven Hours</a> ·
+  <a href="https://github.com/nicholaskouns-create/Time/blob/main/engine/rational-pi.js">engine/rational-pi.js</a> ·
+  <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/website/interfaces/city-edge/brouncker/advantage/QuinaryPi.lean">Lean</a> ·
+  <a href="https://github.com/nicholaskouns-create/E47-Kartekeya/blob/main/website/interfaces/city-edge/brouncker/advantage/QuinaryPi.v">Coq</a> ·
+  <a href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/city-edge/brouncker/advantage/">Quinary π instrument</a>
+</footer>
+</div>
+
+<script type="module">
+import { NodeClock } from '../engine/sim.js';
+import { frac, add, sub, mul, div, cmp, str, parse, fromDouble, radix, piBracket, turnsBracket } from '../engine/rational-pi.js';
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const dec = (f, d = 30) => radix(f, 10, d);
+const b5 = (f, d = 20) => radix(f, 5, d) + '₅';
+function rows(el, items) {
+  el.innerHTML = items.map(([k, v, cls = '', small = '']) =>
+    `<div class="row ${cls}"><span class="k">${esc(k)}</span><span class="v">${esc(v)}${small ? `<small>${esc(small)}</small>` : ''}</span></div>`).join('');
+}
+const depth = () => Number($('depth').value);
+// a × 10^e with exact integer arithmetic (no floats): used for widths.
+function sci([p, q], sig = 4) {
+  if (p === 0n) return '0';
+  let e = String(p).length - String(q).length;
+  let num = e < 0 ? p * 10n ** BigInt(-e) : p, den = e < 0 ? q : q * 10n ** BigInt(e);
+  if (num < den) { num *= 10n; e -= 1; }
+  const m = radix([num, den], 10, sig - 1).replace('…', '');
+  return e === 0 ? m : `${m} × 10^${e}`.replace('^-', '^−');
+}
+const MATH_PI = fromDouble(Math.PI);
+
+function showPi() {
+  const n = depth(), b = piBracket(n);
+  $('depthOut').textContent = `n = ${n}`;
+  const below = cmp(b.lower, MATH_PI) > 0;
+  rows($('piRows'), [
+    ['Lower Lₙ', dec(b.lower), '', b5(b.lower)],
+    ['Upper Uₙ', dec(b.upper), '', b5(b.upper)],
+    ['Width 4tₙ₊₁', sci(b.width), 'gold', `below 2^(1−n) = 2^${String(1 - n).replace('-', '−')}; exact denominator has ${String(b.width[1]).length} digits`],
+    ['Math.PI exactly', str(MATH_PI), below ? 'ok' : '', below ? 'certified below π: Lₙ > Math.PI at this depth' : 'not yet separated from π at this depth (needs n ≥ 52)'],
+  ]);
+}
+
+let last = null;
+function config() {
+  const mode = $('mode').value, value = parse($('param').value);
+  if (cmp(value, frac(0n)) <= 0) throw RangeError('the value must be positive');
+  return { mode, value };
+}
+function showPeriod() {
+  try {
+    const { mode, value } = config(), n = depth(), b = piBracket(n);
+    if (mode === 'omega') {
+      rows($('periodRows'), [
+        ['ω', str(value)],
+        ['Period T = 2π/ω', `${dec(div(mul(frac(2n), b.lower), value), 24)} < T < ${dec(div(mul(frac(2n), b.upper), value), 24)}`, 'gold', `exact endpoints have ${String(b.upper[1]).length}-digit denominators`],
+        ['Hand turns', 'ωτ/(2π): bracketed through π for every reading'],
+      ]);
+    } else {
+      const lo = div(mul(frac(2n), b.lower), value), hi = div(mul(frac(2n), b.upper), value);
+      const engine = fromDouble(2 * Math.PI / (Number(value[0]) / Number(value[1])));
+      const inside = cmp(lo, engine) < 0 && cmp(engine, hi) < 0;
+      rows($('periodRows'), [
+        ['Period P', `${str(value)} exactly`, 'ok'],
+        ['ω = 2π/P', `${dec(lo, 24)} < ω < ${dec(hi, 24)}`, 'gold'],
+        ['Engine ω (double)', str(engine), inside ? '' : 'ok', inside ? 'inside the bracket at this depth' : 'outside the bracket: the double is not 2π/P'],
+        ['Hand turns', 'τ/P: exact, π cancels'],
+      ]);
+    }
+  } catch (e) { rows($('periodRows'), [['Input', e.message, '']]); }
+}
+
+function runClock() {
+  try {
+    const { mode, value } = config(), n = depth(), t = parse($('dt').value);
+    if (cmp(t, frac(0n)) <= 0) throw RangeError('coordinate time must be positive');
+    const wNum = Number(value[0]) / Number(value[1]);
+    const omega = mode === 'omega' ? wNum : 2 * Math.PI / wNum;
+    const clock = new NodeClock({ omega });
+    clock.advance(Number(t[0]) / Number(t[1]));
+    const s = clock.state();
+    const tau = fromDouble(s.tau), hand = fromDouble(s.hand), phaseTime = fromDouble(s.phaseTime);
+    const b = piBracket(n);
+    const handTurns = cmp(hand, frac(0n)) >= 0
+      ? { lower: div(hand, mul(frac(2n), b.upper)), upper: div(hand, mul(frac(2n), b.lower)) }
+      : { lower: div(hand, mul(frac(2n), b.lower)), upper: div(hand, mul(frac(2n), b.upper)) };
+    const predicted = mode === 'period' ? { exact: div(tau, value) } : turnsBracket(tau, value, n);
+    last = { s, tau, phaseTime, t: fromDouble(s.t), lapse: fromDouble(s.lapse) };
+    rows($('runRows'), [
+      ['Proper time τ', str(tau), '', `≈ ${dec(tau, 18)}`],
+      ['Hand angle', str(hand), '', `≈ ${dec(hand, 18)} rad`],
+      ['Hand, in turns', `${dec(handTurns.lower, 20)} … ${dec(handTurns.upper, 20)}`, 'gold', 'certified: hand/(2Uₙ) to hand/(2Lₙ)'],
+      ['ωτ/2π, in turns', predicted.exact ? dec(predicted.exact, 20) : `${dec(predicted.lower, 20)} … ${dec(predicted.upper, 20)}`, predicted.exact ? 'ok' : 'gold', predicted.exact ? 'exact: τ/P' : 'certified through π'],
+      ['Phase time', str(phaseTime), '', 'the time the clock reads from its own phase'],
+    ]);
+    $('tickBtn').disabled = false;
+  } catch (e) { rows($('runRows'), [['Input', e.message, '']]); }
+}
+
+const hex = (buf) => Array.from(new Uint8Array(buf), (x) => x.toString(16).padStart(2, '0')).join('');
+async function signTick() {
+  if (!last) runClock();
+  if (!last) return;
+  const body = {
+    schema: 'e47-signed-tick-v2', repository: 'nicholaskouns-create/Time', commit: 'browser', run: 'rational-dial',
+    action: 'read', nonce: crypto.randomUUID(), previous: '0'.repeat(64), clock_id: 'E47-NodeClock',
+    tau: str(last.tau), coordinate_t: str(last.t), phase_time: str(last.phaseTime), lapse: str(last.lapse),
+    observed_at_utc: new Date().toISOString(),
+  };
+  const canonical = JSON.stringify(body, Object.keys(body).sort());
+  const digest = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical)));
+  const out = [['Digest (SHA-256)', digest, 'gold', 'over the sorted, compact JSON of the body']];
+  try {
+    const kp = await crypto.subtle.generateKey({ name: 'Ed25519' }, false, ['sign', 'verify']);
+    const bytes = Uint8Array.from(digest.match(/../g), (h) => parseInt(h, 16));
+    const sig = await crypto.subtle.sign({ name: 'Ed25519' }, kp.privateKey, bytes);
+    const ok = await crypto.subtle.verify({ name: 'Ed25519' }, kp.publicKey, sig, bytes);
+    out.push(['Ed25519 signature', btoa(String.fromCharCode(...new Uint8Array(sig))), ok ? 'ok' : '', ok ? 'verifies with this session’s key' : 'did not verify']);
+  } catch { out.push(['Ed25519 signature', 'this browser has no Ed25519 in WebCrypto; the digest above is what would be signed']); }
+  rows($('tickRows'), out);
+  $('tickBody').hidden = false; $('tickBody').textContent = canonical;
+}
+
+$('depth').addEventListener('input', () => { showPi(); showPeriod(); });
+$('periodBtn').addEventListener('click', showPeriod);
+$('mode').addEventListener('change', () => { $('param').value = $('mode').value === 'omega' ? '2' : '8'; showPeriod(); });
+$('param').addEventListener('keydown', (e) => { if (e.key === 'Enter') showPeriod(); });
+$('runBtn').addEventListener('click', runClock);
+$('dt').addEventListener('keydown', (e) => { if (e.key === 'Enter') runClock(); });
+$('tickBtn').addEventListener('click', signTick);
+showPi(); showPeriod(); runClock();
+</script>
+</body>
+</html>

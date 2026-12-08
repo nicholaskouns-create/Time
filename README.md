@@ -17,6 +17,8 @@ Phase readout, protected clock memory and networked quantum dynamics
 
 **[Open the Quantum Clock](https://nicholaskouns-create.github.io/Time/)**
 
+**[Rational dial](https://nicholaskouns-create.github.io/Time/rational/)** — the period, hand and signed time as exact fractions: π enclosed by Euler's nested brackets ([`engine/rational-pi.js`](engine/rational-pi.js)), every reading a certified rational interval, and signed ticks `e47-signed-tick-v2` that carry τ, t, phase time and lapse as reduced fractions so no verifier depends on number formatting.
+
 A qubit held inside the protected 47-dimensional sector of V₂⊗V₂⊗V₂. Its hand
 is the phase between the Casimir sectors C = 6 and C = 30. It reads its own
 proper time, keeps that time exactly while recovery pulls every leak back, and
