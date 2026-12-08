@@ -100,7 +100,7 @@ footer{padding:18px 0 44px;font:400 .84rem/1.6 var(--mono);color:var(--ink-3)}
 <section class="band" aria-labelledby="tick-h">
   <div class="eyebrow">E1 · computed · signed in this browser</div>
   <h2 id="tick-h">Signed time without number formatting</h2>
-  <p class="prose">Schema <code>e47-signed-tick-v2</code> carries τ, t, phase time and lapse as reduced fractions. The signed bytes then contain no numbers at all, so a verifier in any language reproduces the digest exactly; version 1, with decimals, disagreed between JavaScript and Python at <span class="m">t = 10⁻⁷</span>.</p>
+  <p class="prose">Schema <code>e47-signed-tick-v2</code> carries τ, t, phase time and lapse as reduced fractions. The signed bytes then contain no numbers at all, so a verifier in any language reproduces the digest with a plain JSON encoder. Version 1 carries decimals, so every verifier must reproduce JavaScript's number formatting; FlowShield's gate in auth-kernel disagreed at <span class="m">t = 10⁻⁷</span> until it did, and it now accepts both versions.</p>
   <div class="controls"><button id="tickBtn" type="button">Sign a v2 tick for the last reading</button></div>
   <div class="rows" id="tickRows"></div>
   <pre id="tickBody" hidden></pre>
