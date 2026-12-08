@@ -66,3 +66,10 @@ test('fraction text and arithmetic', () => {
   assert.equal(radix(frac(1n, 3n), 5, 6), '0.131313…');
   assert.equal(radix(frac(47n, 125n), 5, 6), '0.142');
 });
+
+test('Math.PI is separated from π first at depth 51, the depth the Rational dial states', () => {
+  const mp = fromDouble(Math.PI);
+  assert.ok(cmp(piBracket(50).lower, mp) < 0);
+  assert.ok(cmp(piBracket(51).lower, mp) > 0);
+  assert.ok(cmp(mp, piHi) < 0 && cmp(mp, piLo) < 0, 'Math.PI lies below π');
+});

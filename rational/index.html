@@ -147,7 +147,7 @@ function showPi() {
     ['Lower Lₙ', dec(b.lower), '', b5(b.lower)],
     ['Upper Uₙ', dec(b.upper), '', b5(b.upper)],
     ['Width 4tₙ₊₁', sci(b.width), 'gold', `below 2^(1−n) = 2^${String(1 - n).replace('-', '−')}; exact denominator has ${String(b.width[1]).length} digits`],
-    ['Math.PI exactly', str(MATH_PI), below ? 'ok' : '', below ? 'certified below π: Lₙ > Math.PI at this depth' : 'not yet separated from π at this depth (needs n ≥ 52)'],
+    ['Math.PI exactly', str(MATH_PI), below ? 'ok' : '', below ? 'certified below π: Lₙ > Math.PI at this depth' : 'not yet separated from π at this depth (needs n ≥ 51)'],
   ]);
 }
 
