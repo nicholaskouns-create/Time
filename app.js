@@ -315,7 +315,9 @@ $('mx-export-clock').addEventListener('click', async () => {
     time: { tau: r.tau, ticks: r.ticks }, link: { matrix_digest: mx.report.digest, matrix_status: mx.report.status, qubit: r.k, encoding: R.ENCODING },
     state: { basis: 'joint index (2l+f)·4 + s; l: a=0, b=1; s: the other two qubits in order', dim: 16, density: Q.linalg.ctoRows(r.rho) },
     readouts: { logical_purity: r.purity, overlap_with_T_word: r.fidelity, in_E47: r.inE47 } };
-  download('quantum-clock-receipt.json', JSON.stringify(await R.seal(payload), null, 2));
+  const sealed=await R.seal(payload);
+  void import('https://nicholaskouns-create.github.io/latent/circuit.mjs').then(m=>{m.mountCircuit(document.body,'TIME');m.publish('TIME',sealed)}).catch(()=>{});
+  download('quantum-clock-receipt.json', JSON.stringify(sealed, null, 2));
 });
 
 // ======================================================================= automate
