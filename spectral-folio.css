@@ -73,3 +73,7 @@
   }
 }
 @media screen {html:not([data-theme=dark]) {--ground:#f6f4ed;--ink:#152727;--serif:Georgia,serif;--sans:system-ui,sans-serif}}
+
+@media screen {
+  body:has(>a[style*="position:fixed"][style*="right:12px"][style*="top:12px"]) .sf-imprint{padding-right:max(0px,calc(90px - (100vw - min(1180px,100vw - 36px))/2))}
+}
