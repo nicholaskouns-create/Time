@@ -29,3 +29,12 @@ node ../../../tools/qclock-cli.js run --tau 50 --clock matched --gamma 10
 The clock run at c9278b1 returned phase time 50.00000000000369 and 20 recovery clicks in model units.
 
 ![Pip reads the relative phase through matched recovery](pip-clock.png)
+
+
+## The click channel is a driven two-level atom
+
+On resonance the recovery clicks come from one two-level flag: |0⟩ in E47, |1⟩ in the syndrome sector, H = c(|0⟩⟨1| + |1⟩⟨0|), R = √γ|0⟩⟨1|. That is resonance fluorescence with Rabi frequency 2c. Full counting statistics give
+
+F = 1 − 24c²γ²/(γ² + 8c²)², with minimum 1/4 at γ = 2√2·c.
+
+So the clicks alone give at most 4 ticks of accuracy, and the clock keeps time with its coherent phase. The entropy cost of the drive is still to be counted. Run `python3 click_fano.py` (5 checks).
