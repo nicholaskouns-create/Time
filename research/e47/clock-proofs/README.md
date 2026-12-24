@@ -44,3 +44,19 @@ Away from resonance, with Δ = f(12) − f(6),
 F(Δ) = 1 − 8c²(3γ² − 4Δ²)/(γ² + 8c² + 4Δ²)².
 
 The clicks are regular for |Δ| < (√3/2)γ, Poisson at that point, and bunched beyond it, peaking at F = 1 + c²/(2(γ² + 2c²)) when 4Δ² = 7γ² + 8c². Everywhere, 1/4 ≤ F < 5/4. `click_fano.py` now runs 9 checks.
+
+## Entropy per tick
+
+The recovery is made thermodynamically consistent by letting it run backwards: |0⟩ → |1⟩ at rate γe^(−σ), which un-ticks. By local detailed balance each net tick then produces exactly σ k_B of entropy. The coherent coupling c is Hamiltonian and produces none. Without the reverse jump, as the clock was first written, the entropy per tick is infinite.
+
+On resonance, with e = e^(−σ) and x = 8c²/γ²,
+
+F = coth(σ/2) · (x² + (10e − 1 − e²)x + (1+e)⁴) / ((1+e)² + x)².
+
+The best coupling is x = (1+e)², where F = coth(σ/2)(1 + 14e + e²)/(4(1+e)²). The proof is one identity:
+
+4A(x² + bx + A²) − (2A + b)(A + x)² = 3(1 − e)²(x − A)², A = (1+e)², b = 10e − 1 − e².
+
+Against the classical thermodynamic uncertainty relation σF ≥ 2, the clicks win for every σ below 7.961. The best is σF = 1.246 at σ = 3.61: 2.90 ticks of accuracy, where a classical clock with the same entropy is limited to 1.81. Coherence beating the classical bound is known for driven qubits and masers (Kalaee, Wacker and Potts 2021); this gives the clock's own closed form.
+
+Files: `entropy_per_tick.py` (10 checks), `ClickEntropy.v` (Coq, standard library: the optimum and the detuning bounds), `ClickEntropy.lean` (Lean 4.22 core, `grind`). Coq's real numbers use its standard axioms for the reals; Lean's proofs use propext, Classical.choice and Quot.sound.
