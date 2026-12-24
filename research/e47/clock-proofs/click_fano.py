@@ -30,4 +30,22 @@ W, G = sp.symbols('Omega gamma', positive=True)
 ok('with Rabi frequency 2c this is Mandel’s resonance-fluorescence result 1 - 6 W^2 G^2/(G^2 + 2W^2)^2',
    sp.simplify((1 - 6*W**2*G**2/(G**2 + 2*W**2)**2).subs(W, 2*sp.Symbol('c', positive=True)) - (1 - 24*sp.Symbol('c', positive=True)**2*G**2/(G**2 + 8*sp.Symbol('c', positive=True)**2)**2)) == 0)
 ok('so the clicks alone give at most N = 1/F = 4 ticks of accuracy', 1/Fx.subs(x, 8) == 4)
+# Detuned flag: H = c(|0><1| + |1><0|) + D|1><1|
+def tilted_d(c, g, d, s):
+    H = np.array([[0, c], [c, d]], complex); R = np.sqrt(g) * np.array([[0, 1], [0, 0]], complex); I = np.eye(2)
+    L = lambda A, B: np.kron(A, B.T); RR = R.conj().T @ R
+    return -1j*(L(H, I) - L(I, H)) + np.exp(s)*L(R, R.conj().T) - 0.5*(L(RR, I) + L(I, RR))
+def cum_d(c, g, d, h=1e-4):
+    lam = lambda s: max(np.linalg.eigvals(tilted_d(c, g, d, s)), key=lambda z: z.real).real
+    l1, l0, lm = lam(h), lam(0), lam(-h); J = (l1 - lm)/(2*h); return J, (l1 - 2*l0 + lm)/h**2/J
+Fd = lambda c, g, d: 1 - 8*c*c*(3*g*g - 4*d*d)/(g*g + 8*c*c + 4*d*d)**2
+worst = 0
+for c, g, d in [(1, 1, 0), (1, 2, .5), (.3, 5, 4), (2, .7, 3), (1, 10, 1), (3, 1, 4.3)]:
+    J, F_ = cum_d(c, g, d); worst = max(worst, abs(F_ - Fd(c, g, d)), abs(J - 4*c*c*g/(g*g + 8*c*c + 4*d*d)))
+ok('detuned: F = 1 - 8c^2(3g^2 - 4D^2)/(g^2 + 8c^2 + 4D^2)^2 and J = 4c^2 g/(g^2 + 8c^2 + 4D^2)', worst < 1e-5)
+ok('Poisson exactly at |D| = (sqrt 3/2) g', abs(cum_d(1, 1, np.sqrt(3)/2)[1] - 1) < 1e-6)
+u, cc, gg = sp.symbols('u c g', positive=True); Fu = 1 - 8*cc**2*(3*gg**2 - u)/(gg**2 + 8*cc**2 + u)**2
+us = sp.solve(sp.diff(Fu, u), u)
+ok('bunching peaks at 4D^2 = 7g^2 + 8c^2 with F = 1 + c^2/(2(g^2 + 2c^2))', us == [7*gg**2 + 8*cc**2] and sp.simplify(Fu.subs(u, us[0]) - (1 + cc**2/(2*(gg**2 + 2*cc**2)))) == 0)
+ok('so 1/4 <= F < 5/4 everywhere; 5/4 is approached for strong driving, never reached', sp.limit(1 + cc**2/(2*(gg**2 + 2*cc**2)), cc, sp.oo) == sp.Rational(5, 4))
 print(n, 'checks passed')

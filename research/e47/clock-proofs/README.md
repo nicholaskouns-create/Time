@@ -38,3 +38,9 @@ On resonance the recovery clicks come from one two-level flag: |0⟩ in E47, |1�
 F = 1 − 24c²γ²/(γ² + 8c²)², with minimum 1/4 at γ = 2√2·c.
 
 So the clicks alone give at most 4 ticks of accuracy, and the clock keeps time with its coherent phase. The entropy cost of the drive is still to be counted. Run `python3 click_fano.py` (5 checks).
+
+Away from resonance, with Δ = f(12) − f(6),
+
+F(Δ) = 1 − 8c²(3γ² − 4Δ²)/(γ² + 8c² + 4Δ²)².
+
+The clicks are regular for |Δ| < (√3/2)γ, Poisson at that point, and bunched beyond it, peaking at F = 1 + c²/(2(γ² + 2c²)) when 4Δ² = 7γ² + 8c². Everywhere, 1/4 ≤ F < 5/4. `click_fano.py` now runs 9 checks.
