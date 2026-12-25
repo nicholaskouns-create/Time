@@ -177,6 +177,16 @@ def panel_grid(d):
     f = sans(15); d.text(P(CX - 150, CY + 156), '47 preserved · 78 attenuated', font=f, fill=MINT)
     d.text(P(x0 + 14, y1 - 8), '‖Γⁿ − P₄₇‖ = (15/17)ⁿ, log scale', font=f, fill=PAPER)
 
+def panel_orbitals(d):
+    # exact polar outlines r = |f(θ)|² of the real d orbitals in the xz plane (d_z², d_xz, d_x²−y²)
+    k = math.sqrt(15 / (4 * math.pi)); k0 = math.sqrt(5 / (16 * math.pi)); R = 128
+    fs = [(lambda t: (k0 * (3 * math.cos(t) ** 2 - 1)) ** 2, MINT), (lambda t: (k * math.sin(t) * math.cos(t)) ** 2, APRICOT), (lambda t: ((k / 2) * math.sin(t) ** 2) ** 2, PAPER)]
+    mx = max(f(t) for f, _ in fs for t in np.linspace(0, math.tau, 721))
+    for f, col in fs:
+        pts = [(CX + R * f(t) / mx * math.sin(t), CY - R * f(t) / mx * math.cos(t)) for t in np.linspace(0, math.tau, 721)]
+        poly(d, pts, col, 2.4)
+    f = sans(15); d.text(P(CX - 150, CY + 150), 'd_z² · d_xz · d_x²−y²  (V₂ = d shell)', font=f, fill=MINT)
+
 # ---------- pages ----------
 PAGES = [
     ('index.html', 'quantum-clock', 'The Quantum Clock', 'A qubit inside the 47-dimensional sector of V₂⊗³ that reads its own proper time and keeps it exactly through leak and recovery.', 'ONE TICK = T', panel_clock,
@@ -197,6 +207,8 @@ PAGES = [
      'The three stages Ω, B, A and the contraction toward the fixed point'),
     ('research/grid-stability-formalism/index.html', 'grid-stability', 'E₄₇ · Power-System Stability and Spectral Convergence', '47 dimensions preserved exactly and 78 attenuated at the rate (15/17)ⁿ.', 'q = 15/17', panel_grid,
      'The bound (15/17)ⁿ to 220 steps and the 47 | 78 dimension split'),
+    ('orbitals/index.html', 'orbitals', 'E₄₇ is the ²D and ²H terms of the d³ shell', 'The carrier drawn as d-orbital charge clouds, checked three ways: the carrier, 120 Slater determinants, and the V III spectrum.', '²D · ²H', panel_orbitals,
+     'Polar outlines of real d orbitals: each spin-2 factor of the carrier is the d shell'),
 ]
 
 def set_or_add(s, key, value, attr):
