@@ -1,0 +1,767 @@
+{
+ "formalism": {
+  "rank_P47": 47,
+  "idempotence_residual": 1.0103029524088925e-14,
+  "KP47_residual": 5.6435491200902885e-12,
+  "Omega_c": 0.3759999999999985,
+  "Gamma_rate_check": 0.8823529411764784,
+  "Gamma_rate_target": 0.8823529411764706
+ },
+ "step1": {
+  "haar_states": 1000,
+  "shots_per_state": 400,
+  "mean_estimate": 0.37618499999999994,
+  "standard_error": 0.0015937293522578569,
+  "target": 0.376,
+  "spread_of_true_p_over_states": 0.0438786786143273,
+  "beta_47_78_sd": 0.043152001553754586,
+  "mixed_state_estimate": 0.375325,
+  "mixed_state_shots": 200000,
+  "noise_table": [
+   {
+    "readout_error": 0.0,
+    "depolarizing": 0.0,
+    "mixed_state": 0.37600000000000006,
+    "state_in_E47": 1.0000000000000004,
+    "state_in_complement": -1.2964655958814766e-17
+   },
+   {
+    "readout_error": 0.0,
+    "depolarizing": 0.05,
+    "mixed_state": 0.37600000000000006,
+    "state_in_E47": 0.9687999999999999,
+    "state_in_complement": 0.018799999999999983
+   },
+   {
+    "readout_error": 0.0,
+    "depolarizing": 0.2,
+    "mixed_state": 0.37600000000000006,
+    "state_in_E47": 0.8752000000000004,
+    "state_in_complement": 0.07520000000000002
+   },
+   {
+    "readout_error": 0.005,
+    "depolarizing": 0.0,
+    "mixed_state": 0.37599999999999995,
+    "state_in_E47": 0.9962499941406253,
+    "state_in_complement": 0.002499994140624993
+   },
+   {
+    "readout_error": 0.005,
+    "depolarizing": 0.05,
+    "mixed_state": 0.37599999999999995,
+    "state_in_E47": 0.9652374944335942,
+    "state_in_complement": 0.021174994433593754
+   },
+   {
+    "readout_error": 0.005,
+    "depolarizing": 0.2,
+    "mixed_state": 0.37599999999999995,
+    "state_in_E47": 0.8721999953124987,
+    "state_in_complement": 0.07719999531250002
+   },
+   {
+    "readout_error": 0.01,
+    "depolarizing": 0.0,
+    "mixed_state": 0.37599999999999995,
+    "state_in_E47": 0.9924999531250003,
+    "state_in_complement": 0.004999953125
+   },
+   {
+    "readout_error": 0.01,
+    "depolarizing": 0.05,
+    "mixed_state": 0.37599999999999995,
+    "state_in_E47": 0.9616749554687503,
+    "state_in_complement": 0.023549955468749967
+   },
+   {
+    "readout_error": 0.01,
+    "depolarizing": 0.2,
+    "mixed_state": 0.37599999999999995,
+    "state_in_E47": 0.8691999625000002,
+    "state_in_complement": 0.07919996249999989
+   },
+   {
+    "readout_error": 0.02,
+    "depolarizing": 0.0,
+    "mixed_state": 0.3760000000000002,
+    "state_in_E47": 0.9849996250000005,
+    "state_in_complement": 0.00999962500000001
+   },
+   {
+    "readout_error": 0.02,
+    "depolarizing": 0.05,
+    "mixed_state": 0.3760000000000002,
+    "state_in_E47": 0.954549643750001,
+    "state_in_complement": 0.028299643749999995
+   },
+   {
+    "readout_error": 0.02,
+    "depolarizing": 0.2,
+    "mixed_state": 0.3760000000000002,
+    "state_in_E47": 0.8631997000000002,
+    "state_in_complement": 0.08319969999999999
+   }
+  ],
+  "relaxation_under_local_depolarizing_p0.05": {
+   "start_in_E47": [
+    0.9999999999999992,
+    0.9149906276858358,
+    0.841716825898611,
+    0.7785427257838584,
+    0.7240620773855164,
+    0.6770658606979961,
+    0.6365144810483235,
+    0.6015138983947785,
+    0.571295132559613,
+    0.5451966656941574,
+    0.5226493312773411,
+    0.5031633372790115,
+    0.4863171211543713,
+    0.4717477772561669,
+    0.4591428340695661,
+    0.44823319025935965,
+    0.43878704561493476,
+    0.4306046862240801,
+    0.42351400314982335,
+    0.41736664099493337,
+    0.41203468741931004,
+    0.40740782727177277,
+    0.40339089580607784,
+    0.3999017747255308,
+    0.39686958275930184,
+    0.39423311930349114,
+    0.391939525521505,
+    0.38994313232895395,
+    0.38820446900608235,
+    0.38668940988689465,
+    0.3853684397554826,
+    0.3842160213110768,
+    0.38321005040792155,
+    0.3823313867890359,
+    0.38156344976129075,
+    0.3808918697433562,
+    0.38030418789256326,
+    0.3797895971112827,
+    0.37933871867353475,
+    0.37894340952007133,
+    0.37859659596387896
+   ],
+   "start_in_complement": [
+    -7.170351923429405e-17,
+    0.04942650937783263,
+    0.09221311069131322,
+    0.12926688991414295,
+    0.16136945314713672,
+    0.18919444359184232,
+    0.21332259717613972,
+    0.23425468427307225,
+    0.25242263575218477,
+    0.26819910938379177,
+    0.28190571638825396,
+    0.29382009683312293,
+    0.30418200590068,
+    0.3131985501505845,
+    0.3210486932498011,
+    0.32788713377383377,
+    0.33384764320424454,
+    0.33904593981836484,
+    0.343582163497099,
+    0.3475430073162341,
+    0.35100355392159394,
+    0.35402885793504,
+    0.35667530983914586,
+    0.35899181180813716,
+    0.3610207916754081,
+    0.36279907755403484,
+    0.36435865247081756,
+    0.3657273056631837,
+    0.36692919485888953,
+    0.36798533185688076,
+    0.3689140020075963,
+    0.3697311267126526,
+    0.3704505767931148,
+    0.3710844434831352,
+    0.3716432728664904,
+    0.3721362687658686,
+    0.3725714684001318,
+    0.37295589452727607,
+    0.37329568727678425,
+    0.3735962184327639,
+    0.3738621905486234
+   ]
+  },
+  "_hist": [
+   0,
+   0,
+   1,
+   0,
+   2,
+   2,
+   9,
+   13,
+   19,
+   31,
+   60,
+   73,
+   85,
+   93,
+   105,
+   116,
+   84,
+   84,
+   63,
+   63,
+   39,
+   24,
+   13,
+   8,
+   7,
+   5,
+   1,
+   0,
+   0,
+   0
+  ]
+ },
+ "step2": [
+  {
+   "noise": "collective SU(2) (137Ba+ F=2)",
+   "sigma": 0.1,
+   "gradient": 0.0,
+   "quadratic": 0.0,
+   "ququint_M2_fidelity": 1.000000000000001,
+   "unencoded_ququint_fidelity": 0.989476444906204,
+   "clock_coherence_kept": 0.9493142256591155
+  },
+  {
+   "noise": "collective SU(2) (137Ba+ F=2)",
+   "sigma": 0.1,
+   "gradient": 0.0,
+   "quadratic": 0.01,
+   "ququint_M2_fidelity": 0.999999868048132,
+   "unencoded_ququint_fidelity": 0.9856571589634164,
+   "clock_coherence_kept": 0.9463752622074866
+  },
+  {
+   "noise": "collective SU(2) (137Ba+ F=2)",
+   "sigma": 0.1,
+   "gradient": 0.01,
+   "quadratic": 0.0,
+   "ququint_M2_fidelity": 0.999995713929867,
+   "unencoded_ququint_fidelity": 0.987423548705782,
+   "clock_coherence_kept": 0.9454066752244791
+  },
+  {
+   "noise": "collective SU(2) (137Ba+ F=2)",
+   "sigma": 0.1,
+   "gradient": 0.01,
+   "quadratic": 0.01,
+   "ququint_M2_fidelity": 0.9999953782508149,
+   "unencoded_ququint_fidelity": 0.9866947044067671,
+   "clock_coherence_kept": 0.9547335050087987
+  },
+  {
+   "noise": "collective SU(2) (137Ba+ F=2)",
+   "sigma": 0.1,
+   "gradient": 0.1,
+   "quadratic": 0.0,
+   "ququint_M2_fidelity": 0.9995269040975693,
+   "unencoded_ququint_fidelity": 0.982232455782962,
+   "clock_coherence_kept": 0.9445985953672008
+  },
+  {
+   "noise": "collective SU(2) (137Ba+ F=2)",
+   "sigma": 0.1,
+   "gradient": 0.1,
+   "quadratic": 0.01,
+   "ququint_M2_fidelity": 0.9992980300632331,
+   "unencoded_ququint_fidelity": 0.9818920720040097,
+   "clock_coherence_kept": 0.9450164410410754
+  },
+  {
+   "noise": "collective SU(2) (137Ba+ F=2)",
+   "sigma": 0.5,
+   "gradient": 0.0,
+   "quadratic": 0.0,
+   "ququint_M2_fidelity": 1.0,
+   "unencoded_ququint_fidelity": 0.7470268433590577,
+   "clock_coherence_kept": 0.44786850465276007
+  },
+  {
+   "noise": "collective SU(2) (137Ba+ F=2)",
+   "sigma": 0.5,
+   "gradient": 0.0,
+   "quadratic": 0.01,
+   "ququint_M2_fidelity": 0.9998208777581074,
+   "unencoded_ququint_fidelity": 0.7189882586546571,
+   "clock_coherence_kept": 0.4788654526488995
+  },
+  {
+   "noise": "collective SU(2) (137Ba+ F=2)",
+   "sigma": 0.5,
+   "gradient": 0.01,
+   "quadratic": 0.0,
+   "ququint_M2_fidelity": 0.999864665420274,
+   "unencoded_ququint_fidelity": 0.7969098817079435,
+   "clock_coherence_kept": 0.44130548464549096
+  },
+  {
+   "noise": "collective SU(2) (137Ba+ F=2)",
+   "sigma": 0.5,
+   "gradient": 0.01,
+   "quadratic": 0.01,
+   "ququint_M2_fidelity": 0.9997311158248727,
+   "unencoded_ququint_fidelity": 0.7668167885026403,
+   "clock_coherence_kept": 0.46590985817638314
+  },
+  {
+   "noise": "collective SU(2) (137Ba+ F=2)",
+   "sigma": 0.5,
+   "gradient": 0.1,
+   "quadratic": 0.0,
+   "ququint_M2_fidelity": 0.9882284554148612,
+   "unencoded_ququint_fidelity": 0.7802748702987107,
+   "clock_coherence_kept": 0.4575636292638688
+  },
+  {
+   "noise": "collective SU(2) (137Ba+ F=2)",
+   "sigma": 0.5,
+   "gradient": 0.1,
+   "quadratic": 0.01,
+   "ququint_M2_fidelity": 0.9888173393871915,
+   "unencoded_ququint_fidelity": 0.708562908268205,
+   "clock_coherence_kept": 0.46539247047845
+  },
+  {
+   "noise": "collective SU(2) (137Ba+ F=2)",
+   "sigma": 2.0,
+   "gradient": 0.0,
+   "quadratic": 0.0,
+   "ququint_M2_fidelity": 1.0000000000000002,
+   "unencoded_ququint_fidelity": 0.4207256842796858,
+   "clock_coherence_kept": 0.16911201392398553
+  },
+  {
+   "noise": "collective SU(2) (137Ba+ F=2)",
+   "sigma": 2.0,
+   "gradient": 0.0,
+   "quadratic": 0.01,
+   "ququint_M2_fidelity": 0.9574655951160888,
+   "unencoded_ququint_fidelity": 0.33904911480295374,
+   "clock_coherence_kept": 0.10233019078029547
+  },
+  {
+   "noise": "collective SU(2) (137Ba+ F=2)",
+   "sigma": 2.0,
+   "gradient": 0.01,
+   "quadratic": 0.0,
+   "ququint_M2_fidelity": 0.9978256483427148,
+   "unencoded_ququint_fidelity": 0.33458586199559576,
+   "clock_coherence_kept": 0.10040188315212178
+  },
+  {
+   "noise": "collective SU(2) (137Ba+ F=2)",
+   "sigma": 2.0,
+   "gradient": 0.01,
+   "quadratic": 0.01,
+   "ququint_M2_fidelity": 0.9727729888412842,
+   "unencoded_ququint_fidelity": 0.36196005532091663,
+   "clock_coherence_kept": 0.11446167920442896
+  },
+  {
+   "noise": "collective SU(2) (137Ba+ F=2)",
+   "sigma": 2.0,
+   "gradient": 0.1,
+   "quadratic": 0.0,
+   "ququint_M2_fidelity": 0.8398753068058624,
+   "unencoded_ququint_fidelity": 0.4333467777953139,
+   "clock_coherence_kept": 0.11922864290001815
+  },
+  {
+   "noise": "collective SU(2) (137Ba+ F=2)",
+   "sigma": 2.0,
+   "gradient": 0.1,
+   "quadratic": 0.01,
+   "ququint_M2_fidelity": 0.827596687523272,
+   "unencoded_ququint_fidelity": 0.36155870401894624,
+   "clock_coherence_kept": 0.12201100317528503
+  },
+  {
+   "noise": "collective dephasing (40Ca+ D5/2, 5 sublevels)",
+   "sigma": 0.1,
+   "gradient": 0.0,
+   "quadratic": 0.0,
+   "ququint_M2_fidelity": 1.0,
+   "unencoded_ququint_fidelity": 0.9842773413284917,
+   "clock_coherence_kept": 1.0000000000000018
+  },
+  {
+   "noise": "collective dephasing (40Ca+ D5/2, 5 sublevels)",
+   "sigma": 0.1,
+   "gradient": 0.0,
+   "quadratic": 0.01,
+   "ququint_M2_fidelity": 0.999999782723577,
+   "unencoded_ququint_fidelity": 0.9811309383755166,
+   "clock_coherence_kept": 0.9999997417019804
+  },
+  {
+   "noise": "collective dephasing (40Ca+ D5/2, 5 sublevels)",
+   "sigma": 0.1,
+   "gradient": 0.01,
+   "quadratic": 0.0,
+   "ququint_M2_fidelity": 0.9999938356942727,
+   "unencoded_ququint_fidelity": 0.9727419903933304,
+   "clock_coherence_kept": 0.9999956879917872
+  },
+  {
+   "noise": "collective dephasing (40Ca+ D5/2, 5 sublevels)",
+   "sigma": 0.1,
+   "gradient": 0.01,
+   "quadratic": 0.01,
+   "ququint_M2_fidelity": 0.999995229026711,
+   "unencoded_ququint_fidelity": 0.991363405258063,
+   "clock_coherence_kept": 0.9999959733977846
+  },
+  {
+   "noise": "collective dephasing (40Ca+ D5/2, 5 sublevels)",
+   "sigma": 0.1,
+   "gradient": 0.1,
+   "quadratic": 0.0,
+   "ququint_M2_fidelity": 0.9993805579182475,
+   "unencoded_ququint_fidelity": 0.9729149118474761,
+   "clock_coherence_kept": 0.9995652871478993
+  },
+  {
+   "noise": "collective dephasing (40Ca+ D5/2, 5 sublevels)",
+   "sigma": 0.1,
+   "gradient": 0.1,
+   "quadratic": 0.01,
+   "ququint_M2_fidelity": 0.999323925897062,
+   "unencoded_ququint_fidelity": 0.9779399707353897,
+   "clock_coherence_kept": 0.9994862029768176
+  },
+  {
+   "noise": "collective dephasing (40Ca+ D5/2, 5 sublevels)",
+   "sigma": 0.5,
+   "gradient": 0.0,
+   "quadratic": 0.0,
+   "ququint_M2_fidelity": 1.0000000000000002,
+   "unencoded_ququint_fidelity": 0.8175479404113531,
+   "clock_coherence_kept": 1.0000000000000018
+  },
+  {
+   "noise": "collective dephasing (40Ca+ D5/2, 5 sublevels)",
+   "sigma": 0.5,
+   "gradient": 0.0,
+   "quadratic": 0.01,
+   "ququint_M2_fidelity": 0.9998285784899298,
+   "unencoded_ququint_fidelity": 0.8057064917406368,
+   "clock_coherence_kept": 0.999884773469842
+  },
+  {
+   "noise": "collective dephasing (40Ca+ D5/2, 5 sublevels)",
+   "sigma": 0.5,
+   "gradient": 0.01,
+   "quadratic": 0.0,
+   "ququint_M2_fidelity": 0.999900986055153,
+   "unencoded_ququint_fidelity": 0.8077910664817693,
+   "clock_coherence_kept": 0.9999046174018287
+  },
+  {
+   "noise": "collective dephasing (40Ca+ D5/2, 5 sublevels)",
+   "sigma": 0.5,
+   "gradient": 0.01,
+   "quadratic": 0.01,
+   "ququint_M2_fidelity": 0.9997448201150071,
+   "unencoded_ququint_fidelity": 0.6774658935057934,
+   "clock_coherence_kept": 0.9997607497065126
+  },
+  {
+   "noise": "collective dephasing (40Ca+ D5/2, 5 sublevels)",
+   "sigma": 0.5,
+   "gradient": 0.1,
+   "quadratic": 0.0,
+   "ququint_M2_fidelity": 0.9844912846523767,
+   "unencoded_ququint_fidelity": 0.8271580158863435,
+   "clock_coherence_kept": 0.9902107223269092
+  },
+  {
+   "noise": "collective dephasing (40Ca+ D5/2, 5 sublevels)",
+   "sigma": 0.5,
+   "gradient": 0.1,
+   "quadratic": 0.01,
+   "ququint_M2_fidelity": 0.9813348250708462,
+   "unencoded_ququint_fidelity": 0.6582767787780233,
+   "clock_coherence_kept": 0.9881761075131892
+  },
+  {
+   "noise": "collective dephasing (40Ca+ D5/2, 5 sublevels)",
+   "sigma": 2.0,
+   "gradient": 0.0,
+   "quadratic": 0.0,
+   "ququint_M2_fidelity": 1.0,
+   "unencoded_ququint_fidelity": 0.47029651419359325,
+   "clock_coherence_kept": 1.0000000000000018
+  },
+  {
+   "noise": "collective dephasing (40Ca+ D5/2, 5 sublevels)",
+   "sigma": 2.0,
+   "gradient": 0.0,
+   "quadratic": 0.01,
+   "ququint_M2_fidelity": 0.9562262565214078,
+   "unencoded_ququint_fidelity": 0.2659863531956879,
+   "clock_coherence_kept": 0.9634538582866707
+  },
+  {
+   "noise": "collective dephasing (40Ca+ D5/2, 5 sublevels)",
+   "sigma": 2.0,
+   "gradient": 0.01,
+   "quadratic": 0.0,
+   "ququint_M2_fidelity": 0.9980873706949211,
+   "unencoded_ququint_fidelity": 0.3952270546642275,
+   "clock_coherence_kept": 0.9982984596179807
+  },
+  {
+   "noise": "collective dephasing (40Ca+ D5/2, 5 sublevels)",
+   "sigma": 2.0,
+   "gradient": 0.01,
+   "quadratic": 0.01,
+   "ququint_M2_fidelity": 0.9456074841514892,
+   "unencoded_ququint_fidelity": 0.327658137070306,
+   "clock_coherence_kept": 0.9632201005047358
+  },
+  {
+   "noise": "collective dephasing (40Ca+ D5/2, 5 sublevels)",
+   "sigma": 2.0,
+   "gradient": 0.1,
+   "quadratic": 0.0,
+   "ququint_M2_fidelity": 0.8491602564199517,
+   "unencoded_ququint_fidelity": 0.39570215968198397,
+   "clock_coherence_kept": 0.8611467650288418
+  },
+  {
+   "noise": "collective dephasing (40Ca+ D5/2, 5 sublevels)",
+   "sigma": 2.0,
+   "gradient": 0.1,
+   "quadratic": 0.01,
+   "ququint_M2_fidelity": 0.8322941499104796,
+   "unencoded_ququint_fidelity": 0.3250975182354418,
+   "clock_coherence_kept": 0.8483059663392049
+  }
+ ],
+ "step3": {
+  "trotter_exchange_t0.8": [
+   {
+    "steps": 1,
+    "first_order_logical_infidelity": 0.718993440800233,
+    "second_order_logical_infidelity": 0.2940512482134577,
+    "first_order_commutator_with_collective_rotation": 1.6604998377578684,
+    "second_order_commutator_with_collective_rotation": 1.418002915299409,
+    "exact_exchange_commutator": 1.119662401472063e-15
+   },
+   {
+    "steps": 2,
+    "first_order_logical_infidelity": 0.20340128386833847,
+    "second_order_logical_infidelity": 0.014344958819199618,
+    "first_order_commutator_with_collective_rotation": 0.8969512496498603,
+    "second_order_commutator_with_collective_rotation": 0.2658067358689287,
+    "exact_exchange_commutator": 9.93873093907601e-16
+   },
+   {
+    "steps": 4,
+    "first_order_logical_infidelity": 0.049092756239966236,
+    "second_order_logical_infidelity": 0.0008757824791408797,
+    "first_order_commutator_with_collective_rotation": 0.4761307218175574,
+    "second_order_commutator_with_collective_rotation": 0.06445558383016939,
+    "exact_exchange_commutator": 9.9665102548237e-16
+   },
+   {
+    "steps": 8,
+    "first_order_logical_infidelity": 0.013294611657994948,
+    "second_order_logical_infidelity": 5.360710116299646e-05,
+    "first_order_commutator_with_collective_rotation": 0.28625364574467177,
+    "second_order_commutator_with_collective_rotation": 0.016679632990273818,
+    "exact_exchange_commutator": 1.1276572580510864e-15
+   },
+   {
+    "steps": 16,
+    "first_order_logical_infidelity": 0.0033434087634885536,
+    "second_order_logical_infidelity": 3.5403549605683702e-06,
+    "first_order_commutator_with_collective_rotation": 0.10690765841972857,
+    "second_order_commutator_with_collective_rotation": 0.002479281890954845,
+    "exact_exchange_commutator": 1.3474204884787449e-15
+   }
+  ],
+  "compiled_logical_gates": {
+   "F5": {
+    "pulses": 24,
+    "logical_infidelity": 1.3877787807814457e-14,
+    "encoded_state_fidelity_on_125_dim_register": 0.9999999999999981,
+    "min_encoded_fidelity": 0.9999999999999947,
+    "commutator_with_collective_rotation": 4.674285839133011e-14,
+    "total_pulse_area": 73.53711119727441,
+    "pulse_times": [
+     0.41561850935453815,
+     6.021985612665169,
+     4.051075504472631,
+     0.9812492092878721,
+     5.848268522014061,
+     4.792495419097985,
+     3.9066217549318556,
+     4.223970056939862,
+     5.626008701093178,
+     3.3804771564708536,
+     0.05284819000929595,
+     2.2513775673505005,
+     1.543276515274775,
+     4.858201228452715,
+     2.954335390258333,
+     5.302742570654007,
+     3.2954898481596193,
+     0.4049710611033291,
+     3.1413497225679152,
+     1.265738345671582,
+     2.3900674176828387,
+     2.826876864521587,
+     2.3627102886414635,
+     1.6393557405984374
+    ]
+   },
+   "X5": {
+    "pulses": 24,
+    "logical_infidelity": 1.1324274851176597e-14,
+    "encoded_state_fidelity_on_125_dim_register": 1.0000000000000004,
+    "min_encoded_fidelity": 0.9999999999999967,
+    "commutator_with_collective_rotation": 2.6455030909336844e-14,
+    "total_pulse_area": 82.88876169128241,
+    "pulse_times": [
+     4.740816997116896,
+     3.4178150253684967,
+     3.866459959957324,
+     4.274356885637402,
+     1.6817313234459907,
+     4.8143658845540065,
+     2.595084013529317,
+     0.44921042045121,
+     3.690126458906989,
+     1.9696122547485346,
+     1.350780002886789,
+     3.785867572256904,
+     1.9786280066511372,
+     3.600853409888651,
+     5.149675714888633,
+     3.0702612924671144,
+     5.264320281566619,
+     4.810390757043167,
+     4.318373617553889,
+     6.665046733422854,
+     1.7303261501034597,
+     5.392455132126285,
+     2.3297494319468455,
+     1.9424543647638832
+    ]
+   }
+  },
+  "note": "primitive: exp(\u2212i\u03b8 J\u03b1\u2297J\u03b1) between two ions (a spin-j M\u00f8lmer\u2013S\u00f8rensen-type gate), \u03b1 = x, y, z"
+ },
+ "headline": {
+  "lcu_residual": 1.8451091686115564e-14,
+  "C_mod_24": {
+   "0": 0,
+   "2": 2,
+   "6": 6,
+   "12": 12,
+   "20": 20,
+   "30": 6,
+   "42": 18
+  },
+  "casimir_from_exchange_residual": 3.552713678800501e-15,
+  "p_A_singlet_x_m0": 1.0000000000000009,
+  "p_B_222": 0.0,
+  "p_C_product_basis_average": 0.3759999999999985,
+  "ratio_global": [
+   {
+    "depolarizing": 0,
+    "flip": 0,
+    "pA": 1.0000000000000009,
+    "pB": 0.0,
+    "pC": 0.3759999999999986,
+    "ratio": 0.3759999999999983
+   },
+   {
+    "depolarizing": 0.1,
+    "flip": 0,
+    "pA": 0.9376000000000008,
+    "pB": 0.03759999999999986,
+    "pC": 0.3759999999999986,
+    "ratio": 0.3759999999999982
+   },
+   {
+    "depolarizing": 0,
+    "flip": 0.03,
+    "pA": 0.9700000000000009,
+    "pB": 0.03,
+    "pC": 0.38343999999999867,
+    "ratio": 0.3759999999999982
+   },
+   {
+    "depolarizing": 0.2,
+    "flip": 0.05,
+    "pA": 0.8376800000000004,
+    "pB": 0.11767999999999976,
+    "pC": 0.38839999999999875,
+    "ratio": 0.3759999999999982
+   }
+  ],
+  "ratio_local": [
+   {
+    "per_ion_depolarizing": 0.01,
+    "pA": 0.9875824000000009,
+    "pB": 0.01056644800000001,
+    "pC": 0.3759999999999986,
+    "ratio": 0.37403028195387983
+   },
+   {
+    "per_ion_depolarizing": 0.05,
+    "pA": 0.9391600000000004,
+    "pB": 0.050859333333333374,
+    "pC": 0.3759999999999986,
+    "ratio": 0.3660254673530191
+   },
+   {
+    "per_ion_depolarizing": 0.1,
+    "pA": 0.8814400000000004,
+    "pB": 0.09692800000000008,
+    "pC": 0.3759999999999986,
+    "ratio": 0.355726872246694
+   }
+  ],
+  "montecarlo": [
+   {
+    "shots_per_reference": 1000,
+    "depolarizing": 0.05,
+    "flip": 0.01,
+    "mean": 0.3755129712921448,
+    "sd": 0.016322850938897043,
+    "delta_method_sd": 0.01703375378680057
+   },
+   {
+    "shots_per_reference": 10000,
+    "depolarizing": 0.05,
+    "flip": 0.01,
+    "mean": 0.37588086993933495,
+    "sd": 0.00536681799788736,
+    "delta_method_sd": 0.005386545906880797
+   },
+   {
+    "shots_per_reference": 100000,
+    "depolarizing": 0.05,
+    "flip": 0.01,
+    "mean": 0.376016473594565,
+    "sd": 0.0016863787201354596,
+    "delta_method_sd": 0.001703375378680057
+   }
+  ]
+ }
+}

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0d0b">
+<title>Trapped-ion protocol · The Quantum Clock</title>
+<link rel="canonical" href="https://nicholaskouns-create.github.io/Time/trapped-ion/">
+<meta name="description" content="Measuring Omega_c = 47/125 on three five-level trapped ions: three reference states, an exchange-built measurement of P47, and a self-calibrating ratio a lab can reproduce.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Quantum Clock">
+<meta property="og:title" content="Measuring Ωc = 47/125 on three trapped ions">
+<meta property="og:description" content="Three references, one exchange-built measurement, one self-calibrating ratio: R = (pC − pB)/(pA − pB) = 47/125.">
+<meta property="og:url" content="https://nicholaskouns-create.github.io/Time/trapped-ion/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+@font-face { font-family: "QC Math"; src: local("STIX Two Math"), local("STIXTwoMath-Regular"), local("STIXTwoMath"), local("Cambria Math"), local("CambriaMath"), local("Apple Symbols"), local("AppleSymbols"), local("Segoe UI Symbol"), local("SegoeUISymbol"), local("Noto Sans Math"), local("NotoSansMath-Regular"), local("Latin Modern Math"), local("LatinModernMath-Regular"), local("TeXGyrePagella-Regular"); unicode-range: U+2295-2299; }
+:root{--ground:#f6f4ed;--slab:#eeeee5;--slab-2:#eeeee5;--rule:#e3e8df;--ink:#152727;--ink-2:#344c48;--ink-3:#4c615b;--gold:#8c471c;--gold-soft:rgba(140,71,28,.15);--gold-line:rgba(140,71,28,.5);--verd:#24603f;--verd-soft:rgba(36,96,63,.13);--rose:#a03240;
+  --serif:"QC Math","EB Garamond","STIX Two Text",Garamond,"Iowan Old Style","Times New Roman",serif;--mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--ground)}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 1.1875rem/1.55 var(--serif);-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+sub{font-size:.68em;line-height:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{padding:clamp(24px,4vw,44px) 0 8px}
+.crumb{font:500 .72rem/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.crumb a{text-decoration:none}
+h1{margin:18px 0 6px;font:500 clamp(2.75rem,9vw,4.6rem)/1 var(--serif);letter-spacing:-.01em}
+.lead{max-width:62ch;margin:0;color:var(--ink-2);font-size:clamp(1.2rem,3.2vw,1.4rem)}
+section.band{margin:26px 0;padding:clamp(18px,3vw,28px);background:var(--slab);border:1px solid var(--rule);border-radius:16px}
+.eyebrow{font:500 .72rem/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+h2{margin:6px 0 10px;font:500 clamp(1.6rem,4.6vw,2.2rem)/1.15 var(--serif)}
+p.prose{max-width:66ch;margin:0 0 14px;color:var(--ink-2)}
+.m{font-family:var(--serif);font-style:italic;color:var(--ink)}
+.controls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin:6px 0 14px}
+label.f{display:grid;gap:6px;font:500 .8rem/1.3 var(--mono);letter-spacing:.04em;color:var(--ink-3)}
+input,select{background:var(--ground);color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:9px 12px;font:500 1rem/1.2 var(--mono);min-width:7.5em}
+input:focus,select:focus{outline:none;border-color:var(--gold-line);box-shadow:0 0 0 3px var(--gold-soft)}
+input[type=range]{padding:0;min-width:180px;accent-color:var(--gold)}
+button{appearance:none;border:1px solid var(--gold-line);background:var(--gold-soft);color:var(--gold);border-radius:999px;padding:9px 16px;font:500 .82rem/1 var(--mono);letter-spacing:.08em;cursor:pointer}
+button:hover{background:rgba(140,71,28,.24)}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:4px 16px;align-items:baseline;padding:10px 12px;background:var(--slab-2);border:1px solid var(--rule);border-radius:10px}
+.row .k{font:500 .8rem/1.35 var(--mono);letter-spacing:.02em;color:var(--ink-3)}
+.row .v{font:400 .92rem/1.45 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.row .v small{display:block;color:var(--ink-3);font-size:.8rem}
+.row.ok .v{color:var(--verd)}
+.row.gold .v{color:var(--gold)}
+.note{margin:12px 0 0;font:400 .84rem/1.5 var(--mono);color:var(--ink-3)}
+pre{margin:0;padding:12px;background:var(--ground);border:1px solid var(--rule);border-radius:10px;font:400 .8rem/1.5 var(--mono);color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere}
+footer{padding:18px 0 44px;font:400 .84rem/1.6 var(--mono);color:var(--ink-3)}
+@media (max-width:620px){.row{grid-template-columns:1fr}}
+</style>
+<style>
+.hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 10px}
+@media (max-width:640px){.hero{grid-template-columns:1fr}}
+.ref{background:var(--slab, rgba(16,59,60,.05));border:1px solid var(--rule);border-radius:14px;padding:14px 16px}
+.ref .big{font:500 clamp(2.2rem,8vw,3.2rem)/1 var(--serif);color:var(--ink)}
+.ref .lab{font:500 .78rem/1.35 var(--mono);color:var(--ink-3);margin-top:8px}
+.ref.mid .big{color:var(--verd)}
+.ratio{margin:6px 0 4px;padding:16px 18px;border-radius:14px;background:#103b3c;color:#f6f4ed}
+.ratio .eq{font:500 clamp(1.25rem,4.6vw,1.75rem)/1.3 var(--serif)}
+.ratio .sub{font:400 .86rem/1.5 var(--mono);color:#b9d8cc;margin-top:6px}
+ol.steps{margin:6px 0 0;padding-left:1.3em;color:var(--ink-2);font-size:1.04rem}
+ol.steps li{margin:0 0 10px}
+table.t{width:100%;border-collapse:collapse;font:400 .84rem/1.45 var(--mono)}
+table.t th{text-align:left;font-weight:500;color:var(--ink-3);padding:8px;border-bottom:1px solid var(--rule)}
+table.t td{padding:8px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
+table.t td.ok{color:var(--verd)} table.t td.no{color:var(--rose)}
+.tablewrap{overflow-x:auto}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font:500 .72rem/1.4 var(--mono);letter-spacing:.08em}
+.pill.ok{background:var(--verd-soft);color:var(--verd)} .pill.run{background:var(--gold-soft);color:var(--gold)} .pill.no{background:rgba(160,50,64,.12);color:var(--rose)}
+ol.refs{margin:0;padding-left:1.3em;color:var(--ink-2);font-size:1.02rem} ol.refs li{margin:0 0 8px}
+.fig{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:12px;margin-top:12px}
+</style>
+<link rel="icon" type="image/svg+xml" href="../assets/share/favicon.svg">
+<link rel="stylesheet" href="../spectral-folio.css">
+<meta property="og:image" content="https://nicholaskouns-create.github.io/Time/assets/share/sf-v5-trapped-ion.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Measuring Ωc = 47/125 on three trapped ions · The three reference probabilities 1, 0.376 and 0, and the self-calibrating ratio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nicholaskouns-create.github.io/Time/assets/share/sf-v5-trapped-ion.png">
+<meta name="twitter:image:alt" content="Measuring Ωc = 47/125 on three trapped ions · The three reference probabilities 1, 0.376 and 0, and the self-calibrating ratio">
+</head>
+<body>
+<div class="sf-imprint"><span>Nicholas Kouns</span><a href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/spectral-folio/">App Collection ↗</a></div>
+
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../">The Quantum Clock</a> · Trapped-ion protocol</div>
+  <h1>Measuring Ω<sub>c</sub> = 47/125 on three trapped ions</h1>
+  <p class="lead">Three ions with five levels each are the carrier <span class="m">V₂⊗V₂⊗V₂</span> itself. Prepare three reference states, measure whether each lands in E₄₇, and report one ratio. Noise from state preparation, gates and readout cancels out of it, and what remains is the rank fraction of the selector <span class="m">K = (C − 6I)(C − 30I)</span>.</p>
+  <div class="hero">
+    <div class="ref"><div class="big" id="hA">1</div><div class="lab">p<sub>A</sub> · singlet(ions 1, 2) ⊗ |m = 0⟩ · inside E₄₇</div></div>
+    <div class="ref mid"><div class="big" id="hC">0.376</div><div class="lab">p<sub>C</sub> · a random product state |m₁ m₂ m₃⟩ · on average</div></div>
+    <div class="ref"><div class="big" id="hB">0</div><div class="lab">p<sub>B</sub> · |2, 2, 2⟩ · outside E₄₇</div></div>
+  </div>
+  <div class="ratio"><div class="eq">R = (p<sub>C</sub> − p<sub>B</sub>) / (p<sub>A</sub> − p<sub>B</sub>) = 47/125 = 0.376</div>
+    <div class="sub" id="ratioLine">the headline number · exact for any depolarizing strength and readout flip rate</div></div>
+  <p class="note">Framework and E47 kernel: Nicholas Shane Kouns · protocol and simulation built with Claude (Anthropic), 25 December 2026</p>
+  <p class="note" id="certLine"><span class="pill run">running</span> checks in this browser</p>
+</header>
+
+<section class="band" aria-labelledby="recipe-h">
+  <div class="eyebrow">The recipe</div>
+  <h2 id="recipe-h">What a lab runs</h2>
+  <ol class="steps">
+    <li><b>Encode.</b> Five levels per ion as <span class="m">|m = 2 … −2⟩</span>: the F = 2 hyperfine manifold of ¹³⁷Ba⁺, or five consecutive Zeeman sublevels of D₅/₂ in ⁴⁰Ca⁺.</li>
+    <li><b>Prepare reference A</b>: the two-ion singlet <span class="m">Σ<sub>m</sub> (−1)<sup>2−m</sup> |m, −m⟩/√5</span> on ions 1 and 2, with ion 3 in <span class="m">|m = 0⟩</span>. It lies entirely in E₄₇. One two-qudit entangling gate.</li>
+    <li><b>Prepare reference B</b>: <span class="m">|2, 2, 2⟩</span>, a product state with total spin 6, entirely outside E₄₇. No entangling gate.</li>
+    <li><b>Prepare reference C</b>: a uniformly random product basis state <span class="m">|m₁ m₂ m₃⟩</span>, a fresh draw every shot. The 125 basis states average to <span class="m">Tr P₄₇ / 125 = 47/125</span>. No entangling gate.</li>
+    <li><b>Measure {P₄₇, I − P₄₇}</b> by phase estimation of <span class="m">W = e<sup>−iπC/12</sup></span>, built from exchange (next section): E₄₇ is exactly the <span class="m">W = −i</span> eigenspace.</li>
+    <li><b>Repeat N shots on each reference</b> and report <span class="m">R = (p<sub>C</sub> − p<sub>B</sub>)/(p<sub>A</sub> − p<sub>B</sub>)</span> with its uncertainty. The contrast <span class="m">p<sub>A</sub> − p<sub>B</sub></span> is the device's figure of merit.</li>
+  </ol>
+</section>
+
+<section class="band" aria-labelledby="calc-h">
+  <div class="eyebrow">E1 · computed in this browser</div>
+  <h2 id="calc-h">Why the ratio calibrates itself</h2>
+  <p class="prose">Depolarizing noise of strength <span class="m">d</span> moves every probability toward 0.376, and a symmetric readout flip <span class="m">ε</span> maps <span class="m">p → ε + (1 − 2ε)p</span>. Both are affine in <span class="m">p</span>, so they cancel in R. Set your device's numbers:</p>
+  <div class="controls">
+    <label class="f">depolarizing d <input id="dS" type="range" min="0" max="0.5" step="0.005" value="0.05"></label><span class="note" id="dO" style="margin:0"></span>
+    <label class="f">readout flip ε <input id="eS" type="range" min="0" max="0.2" step="0.002" value="0.01"></label><span class="note" id="eO" style="margin:0"></span>
+    <label class="f">shots per reference <select id="nS"><option>1000</option><option selected>10000</option><option>100000</option><option>1000000</option></select></label>
+  </div>
+  <div class="rows" id="calcRows"></div>
+  <p class="prose" style="margin-top:14px"><b>Where the cancellation stops being exact.</b> Noise that acts on each ion separately is not affine in P₄₇, so it biases R slightly. Computed on the carrier:</p>
+  <div class="tablewrap"><table class="t" id="localTable"><thead><tr><th>depolarizing on each ion</th><th>p<sub>A</sub></th><th>p<sub>B</sub></th><th>p<sub>C</sub></th><th>R</th><th>bias</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">p<sub>C</sub> itself stays exactly 0.376 under any noise that leaves the fully mixed state fixed; only readout moves it.</p>
+</section>
+
+<section class="band" aria-labelledby="meas-h">
+  <div class="eyebrow">E0 · E1 · the measurement, built from exchange</div>
+  <h2 id="meas-h">E₄₇ is the set C ≡ 6 (mod 24)</h2>
+  <p class="prose">The Casimir is a sum of exchange terms, <span class="m">C = 18 + 2(J₁·J₂ + J₂·J₃ + J₁·J₃)</span>. Its seven eigenvalues taken mod 24 are all different, except that 6 and 30 meet at 6. So <span class="m">W = e<sup>−iπC/12</sup></span> equals <span class="m">−i</span> on E₄₇ and nothing else, and <span class="m">P₄₇ = (1/12) Σ<sub>k=0</sub><sup>11</sup> (iW)<sup>k</sup></span> exactly. It is the same gap of 24, between C = 30 and C = 6, that sets the Quantum Clock's frequency.</p>
+  <div class="tablewrap"><table class="t" id="modTable"><thead><tr><th>C</th><th>C mod 24</th><th>weight of (1/12) Σ (iW)<sup>k</sup></th><th>in E₄₇</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="band" aria-labelledby="sim-h">
+  <div class="eyebrow">E1 · simulated from the formalism</div>
+  <h2 id="sim-h">The three steps, simulated</h2>
+  <img class="fig" src="../assets/protocol/e47-three-ion-protocol.png" alt="Four panels: the probability of landing in E47 over random states centred on 0.376; every state relaxing to 0.376 under depolarizing noise; ququint fidelity held at 1 under collective noise against a bare ququint; exchange built from two-ion gates by Trotter steps, and the compiled gates" width="1760" height="1376" loading="lazy">
+  <div class="rows" id="simRows" style="margin-top:14px"></div>
+  <div class="sub" style="font:500 .74rem/1.4 var(--mono);color:var(--ink-3);margin:16px 0 6px">Storing a ququint in M₂ · noise phase σ = 0.5 per storage window</div>
+  <div class="tablewrap"><table class="t" id="storeTable"><thead><tr><th>field noise</th><th>gradient</th><th>ququint in M₂</th><th>one bare ququint</th><th>clock pair kept</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="band" aria-labelledby="ion-h">
+  <div class="eyebrow">Hardware</div>
+  <h2 id="ion-h">Which ions carry V₂</h2>
+  <div class="rows">
+    <div class="row ok"><div class="k">¹³⁷Ba⁺ · F = 2</div><div class="v">a true spin-2 manifold: full collective SU(2) protection<small>the F = 2 ground-state hyperfine level has five sublevels; single-shot readout of up to 13 levels in this ion is demonstrated (Low, White and Senko)</small></div></div>
+    <div class="row gold"><div class="k">⁴⁰Ca⁺ · D₅/₂</div><div class="v">five consecutive Zeeman sublevels: collective dephasing protection<small>the D₅/₂ sublevels are half-integer (m = ±5/2, ±3/2, ±1/2), so they follow spin-2 phases under field noise along the axis but not full rotations; universal qudit control up to dimension 7 and a native two-qudit entangling gate up to dimension 5 are demonstrated (Ringbauer et al.; Hrmo et al.)</small></div></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="lit-h">
+  <div class="eyebrow">Peer-reviewed literature · searched 25 December 2026</div>
+  <h2 id="lit-h">Accordant literature</h2>
+  <ol class="refs">
+    <li>M. Ringbauer, M. Meth, L. Postler, R. Stricker, R. Blatt, P. Schindler and T. Monz, “A universal qudit quantum processor with trapped ions,” Nat. Phys. 18, 1053–1057 (2022), <a href="https://doi.org/10.1038/s41567-022-01658-0">doi:10.1038/s41567-022-01658-0</a>.</li>
+    <li>P. Hrmo, B. Wilhelm, L. Gerster, M. W. van Mourik, M. Huber, R. Blatt, P. Schindler, T. Monz and M. Ringbauer, “Native qudit entanglement in a trapped ion quantum processor,” Nat. Commun. 14, 2242 (2023), <a href="https://doi.org/10.1038/s41467-023-37375-2">doi:10.1038/s41467-023-37375-2</a>.</li>
+    <li>P. J. Low, B. White and C. Senko, “Control and readout of a 13-level trapped ion qudit,” npj Quantum Inf. (2025), <a href="https://doi.org/10.1038/s41534-025-01031-y">doi:10.1038/s41534-025-01031-y</a>.</li>
+    <li>K. Mølmer and A. Sørensen, “Multiparticle entanglement of hot trapped ions,” Phys. Rev. Lett. 82, 1835 (1999). The two-ion gate family behind the Jα⊗Jα primitives.</li>
+    <li>E. Knill, R. Laflamme and L. Viola, Phys. Rev. Lett. 84, 2525 (2000); P. Zanardi, Phys. Rev. A 63, 012301 (2001). Noiseless subsystems under collective noise.</li>
+    <li>A. Yu. Kitaev, “Quantum measurements and the Abelian stabilizer problem,” arXiv:quant-ph/9511026 (1995); A. M. Childs and N. Wiebe, Quantum Inf. Comput. 12, 901 (2012). Phase estimation and linear combinations of unitaries, the two routes to measuring P₄₇.</li>
+  </ol>
+  <p class="prose" style="margin-top:12px"><b>What this page adds.</b> A self-calibrating measurement of Ω<sub>c</sub> = 47/125 on three five-level ions, with three easily prepared references; the characterization of E₄₇ as <span class="m">C ≡ 6 (mod 24)</span> and the exact measurement <span class="m">P₄₇ = (1/12) Σ (iW)<sup>k</sup></span> built from exchange; and simulations of storage and exchange-only gates on the protected ququint. I found no paper proposing this protocol; the search was broad but not exhaustive.</p>
+</section>
+
+<section class="band" aria-labelledby="bnd-h">
+  <div class="eyebrow">Evidence boundary</div>
+  <h2 id="bnd-h">Scope of each statement</h2>
+  <p class="prose">The identities (the references, C ≡ 6 mod 24, the measurement formula, the cancellation in R) are exact and checked in this browser and in the repository. The noise figures are simulations with dimensionless strengths; no device error rates are assumed. R is exact under global depolarizing noise and symmetric readout flips, and the table above shows its bias under noise that acts on each ion separately. Ion motion, leakage out of the five levels and the cost of the phase-estimation circuit are not modelled. No laboratory has run this protocol yet.</p>
+</section>
+
+<footer>
+  <a href="../">The Quantum Clock</a> · <a href="../collective/">Collective noise</a> · <a href="../orbitals/">Orbitals</a> ·
+  <a href="https://github.com/nicholaskouns-create/Time/blob/main/engine/ionprotocol.js">engine/ionprotocol.js</a> ·
+  <a href="https://github.com/nicholaskouns-create/Time/tree/main/validation/trapped_ion">validation/trapped_ion</a> ·
+  <a href="../data/ion-protocol.json">simulation data</a>
+</footer>
+</div>
+
+<script type="module">
+import { carrierChecks, predicted, ratioSigma, shotsFor, OMEGA } from '../engine/ionprotocol.js';
+const $ = id => document.getElementById(id);
+const row = (k, v, cls = '') => `<div class="row ${cls}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+const f4 = x => x.toFixed(4);
+function calc() {
+  const d = +$('dS').value, e = +$('eS').value, N = +$('nS').value, p = predicted(d, e), s = ratioSigma(d, e, N);
+  $('dO').textContent = d.toFixed(3); $('eO').textContent = e.toFixed(3);
+  $('calcRows').innerHTML = row('what you measure', `p<sub>A</sub> = ${f4(p.pA)} · p<sub>B</sub> = ${f4(p.pB)} · p<sub>C</sub> = ${f4(p.pC)}<small>raw probabilities, all moved by the noise</small>`)
+    + row('contrast', `${f4(p.contrast)}<small>p<sub>A</sub> − p<sub>B</sub> = (1 − 2ε)(1 − d): the device's figure of merit</small>`, 'gold')
+    + row('R', `${p.ratio.toFixed(6)} ± ${s.toFixed(4)}<small>with ${N.toLocaleString('en')} shots on each reference · target 47/125 = 0.376</small>`, 'ok')
+    + row('shots for ±0.005 / ±0.001', `${shotsFor(0.005, d, e).toLocaleString('en')} / ${shotsFor(0.001, d, e).toLocaleString('en')}<small>per reference, from shot noise alone</small>`);
+}
+['dS', 'eS'].forEach(id => $(id).addEventListener('input', calc)); $('nS').addEventListener('change', calc); calc();
+
+const c = carrierChecks(); let ok = 0, tot = 0; const chk = b => { tot++; if (b) ok++; return b; };
+chk(Math.abs(c.pA - 1) < 1e-12); chk(Math.abs(c.pB) < 1e-12); chk(Math.abs(c.pC - OMEGA) < 1e-12);
+chk(c.selected.join() === '6,30'); chk(c.lcu.every(([C, w]) => Math.abs(w - (C === 6 || C === 30 ? 1 : 0)) < 1e-12));
+chk(Math.abs(predicted(0.37, 0.13).ratio - OMEGA) < 1e-12);
+$('hA').textContent = c.pA.toFixed(3).replace(/\.?0+$/, ''); $('hB').textContent = Math.abs(c.pB).toFixed(3).replace(/\.?0+$/, '') || '0'; $('hC').textContent = c.pC.toFixed(3);
+$('certLine').innerHTML = `<span class="pill ${ok === tot ? 'ok' : 'no'}">${ok}/${tot} PASS</span> computed in this browser from the carrier: the three references, C ≡ 6 (mod 24), the measurement formula, and the cancellation in R`;
+$('modTable').querySelector('tbody').innerHTML = c.lcu.map(([C, w]) => { const e = C === 6 || C === 30; return `<tr><td>${C}</td><td>${C % 24}</td><td>${w < 1e-9 ? '0' : w.toFixed(12)}</td><td class="${e ? 'ok' : ''}">${e ? 'yes' : '—'}</td></tr>`; }).join('');
+
+fetch('../data/ion-protocol.json').then(r => r.json()).then(D => {
+  const H = D.headline;
+  $('localTable').querySelector('tbody').innerHTML = H.ratio_local.map(x => `<tr><td>${x.per_ion_depolarizing}</td><td>${f4(x.pA)}</td><td>${f4(x.pB)}</td><td>${f4(x.pC)}</td><td>${x.ratio.toFixed(4)}</td><td>${(x.ratio - OMEGA).toFixed(4)}</td></tr>`).join('');
+  const s1 = D.step1, g = D.step3.compiled_logical_gates;
+  const mc = H.montecarlo.find(x => x.shots_per_reference === 10000);
+  $('simRows').innerHTML = row('step 1 · random states', `${s1.mean_estimate.toFixed(4)} ± ${s1.standard_error.toFixed(4)}<small>${s1.haar_states} random states × ${s1.shots_per_state} shots; the fully mixed state over ${s1.mixed_state_shots.toLocaleString('en')} shots gives ${s1.mixed_state_estimate.toFixed(4)}</small>`, 'ok')
+    + row('step 1 · the ratio R', `${mc.mean.toFixed(4)} ± ${mc.sd.toFixed(4)}<small>2,000 simulated runs of 10,000 shots per reference at d = 0.05, ε = 0.01; the formula predicts ± ${mc.delta_method_sd.toFixed(4)}</small>`, 'ok')
+    + row('step 3 · gates from exchange', `F₅ and X₅ in ${g.F5.pulses} exchange pulses each<small>logical infidelity ${g.F5.logical_infidelity.toExponential(0)} and ${g.X5.logical_infidelity.toExponential(0)}; the pulses commute with collective rotations to ${g.F5.commutator_with_collective_rotation.toExponential(0)}</small>`, 'ok')
+    + row('step 3 · from two-ion Jα⊗Jα gates', `2nd-order Trotter, 16 steps: ${D.step3['trotter_exchange_t0.8'].at(-1).second_order_logical_infidelity.toExponential(1)}<small>logical infidelity of e^(−0.8 i J₁·J₂)</small>`);
+  $('storeTable').querySelector('tbody').innerHTML = D.step2.filter(x => x.sigma === 0.5 && x.quadratic === 0).map(x => `<tr><td>${x.noise.replace(' (137Ba+ F=2)', ' · ¹³⁷Ba⁺').replace(' (40Ca+ D5/2, 5 sublevels)', ' · ⁴⁰Ca⁺')}</td><td>${x.gradient}</td><td class="ok">${x.ququint_M2_fidelity.toFixed(6)}</td><td>${x.unencoded_ququint_fidelity.toFixed(4)}</td><td>${x.clock_coherence_kept.toFixed(4)}</td></tr>`).join('');
+}).catch(() => {});
+</script>
+</body>
+</html>
