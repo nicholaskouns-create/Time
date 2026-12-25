@@ -195,7 +195,7 @@ export function collectiveCertificate({ seed = 47125 } = {}) {
   const run = runTwoCodes({ rotations: 400, seed, reg });
   add('Q3', 'Protected ququint in M₂: logical fidelity after 400 Haar-random collective rotations', 1 - run.fQmin, 1e-12, { value: run.fQmin });
   add('Q4', 'Protected qubit in M₅: logical fidelity after the same 400 rotations', 1 - run.fBmin, 1e-12, { value: run.fBmin });
-  add('Q5', 'Clock hand under the same rotations: averaged coherence |κ̄| falls from ½ to the sampling floor (Schur: no intertwiner joins J = 2 to J = 5)', Math.max(0, run.final.kappaAvg - 3 / Math.sqrt(400)), 0, { value: run.final.kappaAvg, target: '≈ 0 (≤ 3/√N)' });
+  add('Q5', 'Clock hand under the same rotations: averaged coherence |⟨κ⟩| falls from ½ to the sampling floor (Schur: no intertwiner joins J = 2 to J = 5)', Math.max(0, run.final.kappaAvg - 3 / Math.sqrt(400)), 0, { value: run.final.kappaAvg, target: '≈ 0 (≤ 3/√N)' });
   // Q6 exchange commutes
   const X01 = exchange(0, 1), X12 = exchange(1, 2), X02 = exchange(0, 2);
   add('Q6', 'Exchange J₁·J₂, J₂·J₃, J₁·J₃ commutes with J+ and Jz of the carrier', Math.max(reg.collectiveCommutator(X01), reg.collectiveCommutator(X12), reg.collectiveCommutator(X02)), 1e-12);
