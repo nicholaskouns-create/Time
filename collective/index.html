@@ -16,8 +16,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
+@font-face { font-family: "QC Math"; src: local("STIX Two Math"), local("STIXTwoMath-Regular"), local("STIXTwoMath"), local("Cambria Math"), local("CambriaMath"), local("Apple Symbols"), local("AppleSymbols"), local("Segoe UI Symbol"), local("SegoeUISymbol"), local("Noto Sans Math"), local("NotoSansMath-Regular"), local("Latin Modern Math"), local("LatinModernMath-Regular"), local("TeXGyrePagella-Regular"); unicode-range: U+2295-2299; }
 :root{--ground:#f6f4ed;--slab:#eeeee5;--slab-2:#eeeee5;--rule:#e3e8df;--ink:#152727;--ink-2:#344c48;--ink-3:#4c615b;--gold:#8c471c;--gold-soft:rgba(140,71,28,.15);--gold-line:rgba(140,71,28,.5);--verd:#24603f;--verd-soft:rgba(36,96,63,.13);--rose:#a03240;
-  --serif:"EB Garamond","STIX Two Text",Garamond,"Iowan Old Style","Times New Roman",serif;--mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;color-scheme:light}
+  --serif:"QC Math","EB Garamond","STIX Two Text",Garamond,"Iowan Old Style","Times New Roman",serif;--mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--ground)}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 1.1875rem/1.55 var(--serif);-webkit-font-smoothing:antialiased}
@@ -142,7 +143,7 @@ table.t td.ok{color:var(--verd)} table.t td.no{color:var(--rose)}
   <div class="eyebrow">Literature · searched 25 December 2026</div>
   <h2 id="lit-h">What is known, and what this adds</h2>
   <p class="prose"><b>Known.</b> Noiseless subsystems for collective noise (Knill, Laflamme and Viola, Phys. Rev. Lett. 84, 2525, 2000; Zanardi, Phys. Rev. A 63, 012301, 2001). Exchange-only universal computation on encoded spin-½ qubits, three spins per qubit (DiVincenzo et al., Nature 408, 339, 2000; Bacon et al., 2000), and the general theory that exchange or other two-body interactions are universal on these encodings (Kempe, Bacon, Lidar and Whaley, Phys. Rev. A 63, 042307, 2001). Three-qudit noiseless encodings for SU(d) collective noise (Bishop and Byrd, <a href="https://arxiv.org/abs/0807.4194">arXiv:0807.4194</a>).</p>
-  <p class="prose"><b>What this page establishes.</b> The spin-2 instance under SU(2), on the carrier of the Kouns–Killion E47 framework: three spin-2 systems carry a protected ququint in <span class="m">M₂</span> and a protected qubit in <span class="m">M₅</span>; the multiplicity of spin <span class="m">j</span> in <span class="m">V_j^⊗3</span> is <span class="m">2j + 1</span>, so the logical system is a copy of one physical qudit; <span class="m">J₁·J₂</span> and <span class="m">J₂·J₃</span> generate <span class="m">u(5)</span> on it; and the clock hand of this site is shown to be the one code here that collective noise erases. I found no paper stating this spin-2 instance; it sits within the general theory above, and the search was not exhaustive.</p>
+  <p class="prose"><b>What this page establishes.</b> The spin-2 instance under SU(2), on the carrier of the Kouns–Killion E47 framework: three spin-2 systems carry a protected ququint in <span class="m">M₂</span> and a protected qubit in <span class="m">M₅</span>; the multiplicity of spin <span class="m">j</span> in <span class="m">Vⱼ⊗³</span> is <span class="m">2j + 1</span>, so the logical system is a copy of one physical qudit; <span class="m">J₁·J₂</span> and <span class="m">J₂·J₃</span> generate <span class="m">u(5)</span> on it; and the clock hand of this site is shown to be the one code here that collective noise erases. I found no paper stating this spin-2 instance; it sits within the general theory above, and the search was not exhaustive.</p>
 </section>
 
 <section class="band" aria-labelledby="bnd-h">
