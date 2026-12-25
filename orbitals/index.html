@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0d0b">
+<title>Orbitals · The Quantum Clock</title>
+<link rel="canonical" href="https://nicholaskouns-create.github.io/Time/orbitals/">
+<meta name="description" content="E47 is the 2D and 2H terms of the d3 shell: the carrier drawn as d-orbital charge clouds, with parity across the carrier, a second-quantized d3 calculation and the measured V III spectrum.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Quantum Clock">
+<meta property="og:title" content="Orbitals · The Quantum Clock">
+<meta property="og:description" content="E₄₇ is the ²D and ²H terms of the d³ shell, drawn as orbitals and checked three ways: carrier, Fock space and the V III spectrum.">
+<meta property="og:url" content="https://nicholaskouns-create.github.io/Time/orbitals/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+@font-face { font-family: "QC Math"; src: local("STIX Two Math"), local("STIXTwoMath-Regular"), local("STIXTwoMath"), local("Cambria Math"), local("CambriaMath"), local("Apple Symbols"), local("AppleSymbols"), local("Segoe UI Symbol"), local("SegoeUISymbol"), local("Noto Sans Math"), local("NotoSansMath-Regular"), local("Latin Modern Math"), local("LatinModernMath-Regular"), local("TeXGyrePagella-Regular"); unicode-range: U+2295-2299; }
+:root{--ground:#f6f4ed;--slab:#eeeee5;--slab-2:#eeeee5;--rule:#e3e8df;--ink:#152727;--ink-2:#344c48;--ink-3:#4c615b;--gold:#8c471c;--gold-soft:rgba(140,71,28,.15);--gold-line:rgba(140,71,28,.5);--verd:#24603f;--verd-soft:rgba(36,96,63,.13);--rose:#a03240;
+  --serif:"QC Math","EB Garamond","STIX Two Text",Garamond,"Iowan Old Style","Times New Roman",serif;--mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--ground)}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 1.1875rem/1.55 var(--serif);-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+sub{font-size:.68em;line-height:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{padding:clamp(24px,4vw,44px) 0 8px}
+.crumb{font:500 .72rem/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.crumb a{text-decoration:none}
+h1{margin:18px 0 6px;font:500 clamp(2.75rem,9vw,4.6rem)/1 var(--serif);letter-spacing:-.01em}
+.lead{max-width:62ch;margin:0;color:var(--ink-2);font-size:clamp(1.2rem,3.2vw,1.4rem)}
+section.band{margin:26px 0;padding:clamp(18px,3vw,28px);background:var(--slab);border:1px solid var(--rule);border-radius:16px}
+.eyebrow{font:500 .72rem/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+h2{margin:6px 0 10px;font:500 clamp(1.6rem,4.6vw,2.2rem)/1.15 var(--serif)}
+p.prose{max-width:66ch;margin:0 0 14px;color:var(--ink-2)}
+.m{font-family:var(--serif);font-style:italic;color:var(--ink)}
+.controls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin:6px 0 14px}
+label.f{display:grid;gap:6px;font:500 .8rem/1.3 var(--mono);letter-spacing:.04em;color:var(--ink-3)}
+input,select{background:var(--ground);color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:9px 12px;font:500 1rem/1.2 var(--mono);min-width:7.5em}
+input:focus,select:focus{outline:none;border-color:var(--gold-line);box-shadow:0 0 0 3px var(--gold-soft)}
+input[type=range]{padding:0;min-width:180px;accent-color:var(--gold)}
+button{appearance:none;border:1px solid var(--gold-line);background:var(--gold-soft);color:var(--gold);border-radius:999px;padding:9px 16px;font:500 .82rem/1 var(--mono);letter-spacing:.08em;cursor:pointer}
+button:hover{background:rgba(140,71,28,.24)}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:4px 16px;align-items:baseline;padding:10px 12px;background:var(--slab-2);border:1px solid var(--rule);border-radius:10px}
+.row .k{font:500 .8rem/1.35 var(--mono);letter-spacing:.02em;color:var(--ink-3)}
+.row .v{font:400 .92rem/1.45 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.row .v small{display:block;color:var(--ink-3);font-size:.8rem}
+.row.ok .v{color:var(--verd)}
+.row.gold .v{color:var(--gold)}
+.note{margin:12px 0 0;font:400 .84rem/1.5 var(--mono);color:var(--ink-3)}
+pre{margin:0;padding:12px;background:var(--ground);border:1px solid var(--rule);border-radius:10px;font:400 .8rem/1.5 var(--mono);color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere}
+footer{padding:18px 0 44px;font:400 .84rem/1.6 var(--mono);color:var(--ink-3)}
+@media (max-width:620px){.row{grid-template-columns:1fr}}
+</style>
+<style>
+.viewer{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.viewer{grid-template-columns:1fr}}
+canvas.orb{display:block;width:100%;aspect-ratio:1;background:#103b3c;border-radius:14px;touch-action:none;cursor:grab}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.chips button{padding:9px 13px;letter-spacing:.02em;text-transform:none;font-size:.86rem}
+.chips button[aria-pressed=true]{background:var(--verd);border-color:var(--verd);color:#fff}
+.chips button.e47{border-color:var(--verd);color:var(--verd)}
+.chips button.e47[aria-pressed=true]{color:#fff}
+.chips button.forbid{border-style:dashed}
+.sub{font:500 .74rem/1.4 var(--mono);letter-spacing:.06em;color:var(--ink-3);margin:12px 0 6px}
+table.t{width:100%;border-collapse:collapse;font:400 .84rem/1.45 var(--mono)}
+table.t th{text-align:left;font-weight:500;color:var(--ink-3);padding:8px;border-bottom:1px solid var(--rule)}
+table.t td{padding:8px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
+table.t td.ok{color:var(--verd)} table.t td.no{color:var(--rose)}
+.tablewrap{overflow-x:auto}
+.bars{display:grid;gap:7px;margin-top:10px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font:400 .8rem/1.3 var(--mono);color:var(--ink-2)}
+.bar .track{position:relative;height:14px;background:var(--ground);border:1px solid var(--rule);border-radius:7px}
+.bar .obs{position:absolute;top:2px;bottom:2px;left:0;border-radius:5px;background:var(--verd)}
+.bar .fit{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--gold);border-radius:2px}
+.bar.e47 .k{color:var(--verd);font-weight:500}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font:500 .72rem/1.4 var(--mono);letter-spacing:.08em}
+.pill.ok{background:var(--verd-soft);color:var(--verd)} .pill.run{background:var(--gold-soft);color:var(--gold)} .pill.no{background:rgba(160,50,64,.12);color:var(--rose)}
+ol.refs{margin:0;padding-left:1.3em;color:var(--ink-2);font-size:1.02rem}
+ol.refs li{margin:0 0 8px}
+</style>
+<link rel="icon" type="image/svg+xml" href="../assets/share/favicon.svg">
+<link rel="stylesheet" href="../spectral-folio.css">
+<meta property="og:image" content="https://nicholaskouns-create.github.io/Time/assets/share/sf-v5-orbitals.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="E₄₇ is the ²D and ²H terms of the d³ shell · Polar outlines of real d orbitals: each spin-2 factor of the carrier is the d shell">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nicholaskouns-create.github.io/Time/assets/share/sf-v5-orbitals.png">
+<meta name="twitter:image:alt" content="E₄₇ is the ²D and ²H terms of the d³ shell · Polar outlines of real d orbitals: each spin-2 factor of the carrier is the d shell">
+</head>
+<body>
+<div class="sf-imprint"><span>Nicholas Kouns</span><a href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/spectral-folio/">App Collection ↗</a></div>
+
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../">The Quantum Clock</a> · Orbitals</div>
+  <h1>E₄₇ is the ²D and ²H terms of the d³ shell</h1>
+  <p class="lead">Spin 2 is orbital angular momentum <span class="m">l = 2</span>, so each factor of <span class="m">V₂⊗V₂⊗V₂</span> is a d orbital and the carrier is three d electrons' orbital space. Its Casimir sectors are the term letters S … I. Swapping the three factors, paired with spin by the Pauli principle, leaves exactly the terms of a d³ ion, and the two sectors that <span class="m">K = (C − 6I)(C − 30I)</span> selects are its ²D terms (<span class="m">C = 6</span>) and its ²H term (<span class="m">C = 30</span>).</p>
+  <p class="note">Framework and E47 kernel: Nicholas Shane Kouns · orbital view and parity built with Claude (Anthropic), 25 December 2026</p>
+  <p class="note" id="certLine"><span class="pill run">running</span> parity MC-QCLOCK-ORBITALS-PARITY-20261225-001</p>
+</header>
+
+<section class="band" aria-labelledby="view-h">
+  <div class="eyebrow">E1 · computed in this browser from the carrier</div>
+  <h2 id="view-h">The terms, drawn as orbitals</h2>
+  <p class="prose">Each shape is the angular one-electron density <span class="m">ρ(θ, φ) = Σ ρ<sub>mm′</sub> Y₂ᵐ Y₂ᵐ′*</span> of a carrier state, averaged over the three factors and over the term's S₃ partners, so it is the orbital charge cloud of that term. The radius shows the density; by default its smallest value is subtracted so the shape stands out, and “true scale” draws it as it is. Drag to turn it.</p>
+  <div class="viewer">
+    <div><canvas class="orb" id="orb" aria-label="Three-dimensional angular density of the selected term"></canvas></div>
+    <div>
+      <div class="sub">The E₄₇ terms</div>
+      <div class="chips" id="chipsE"></div>
+      <div class="sub">The other d³ terms, and the copy Pauli removes</div>
+      <div class="chips" id="chipsO"></div>
+      <div class="sub">One d orbital, for reference</div>
+      <div class="chips" id="chipsR"></div>
+      <div class="controls">
+        <label class="f">|M<sub>L</sub>| <input id="mSel" type="range" min="0" max="5" step="1" value="3"></label>
+        <span class="note" id="mOut" style="margin:0">3</span>
+        <label class="f">Radius <select id="radSel"><option value="c" selected>ρ − min ρ · shows the shape</option><option value="t">ρ · true scale</option></select></label>
+        <label class="f">Real form <select id="realSel"><option value="1" selected>cos Mφ (M and −M)</option><option value="0">single M</option></select></label>
+      </div>
+      <div class="rows" id="viewRows"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="split-h">
+  <div class="eyebrow">E0 · E1 · route 1, the carrier</div>
+  <h2 id="split-h">Swapping the factors gives the Pauli principle</h2>
+  <p class="prose">For three electrons, an orbital part that is antisymmetric under swaps pairs with spin 3/2, a mixed one pairs with spin ½, and a symmetric one has no partner, because three spin-½ particles have no antisymmetric spin state. Splitting each multiplicity space of the carrier this way, computed here:</p>
+  <div class="tablewrap"><table class="t" id="splitTable"><thead><tr><th>L</th><th>C</th><th>multiplicity</th><th>symmetric</th><th>mixed → ²L</th><th>antisymmetric → ⁴L</th></tr></thead><tbody></tbody></table></div>
+  <div class="rows" id="splitRows" style="margin-top:12px"></div>
+</section>
+
+<section class="band" aria-labelledby="par-h">
+  <div class="eyebrow">E1 · three independent routes</div>
+  <h2 id="par-h">Parity: carrier, Fock space, experiment</h2>
+  <p class="prose"><b>Route 1</b> is the carrier above. <b>Route 2</b> builds the d³ shell directly: three electrons in the ten 3d spin-orbitals, 120 Slater determinants, <span class="m">L²</span>, <span class="m">S²</span>, the Coulomb interaction from Slater integrals, and Racah's pair operator for seniority. <b>Route 3</b> is the measured spectrum of V III (V²⁺, ground configuration 3d³) from the NIST Atomic Spectra Database, each term at the centroid of its levels, fitted with Racah's parameters.</p>
+  <div class="tablewrap"><table class="t" id="parTable"><thead><tr><th>check</th><th>route</th><th>result</th><th>verdict</th></tr></thead><tbody></tbody></table></div>
+  <div class="sub" style="margin-top:18px">V III term centroids (green) and the Racah fit with the Trees correction (gold mark), cm⁻¹</div>
+  <div class="bars" id="bars"></div>
+  <p class="note" id="fitNote"></p>
+</section>
+
+<section class="band" aria-labelledby="ion-h">
+  <div class="eyebrow">What the identification says</div>
+  <h2 id="ion-h">E₄₇ inside a real ion</h2>
+  <div class="rows" id="ionRows"></div>
+</section>
+
+<section class="band" aria-labelledby="lit-h">
+  <div class="eyebrow">Peer-reviewed literature · searched 25 December 2026</div>
+  <h2 id="lit-h">Accordant literature</h2>
+  <p class="prose"><b>What the literature already establishes,</b> and what this page reproduces: the d³ term list, the two ²D terms and their seniority, Racah's parameters and the closed-form term energies, the Trees correction, the permutation-group form of the Pauli principle, and the measured levels of V III.</p>
+  <ol class="refs">
+    <li>E. U. Condon and G. H. Shortley, <i>The Theory of Atomic Spectra</i> (Cambridge University Press, 1935). Term structure of ℓⁿ configurations.</li>
+    <li>G. Racah, “Theory of Complex Spectra. II,” Phys. Rev. 62, 438–462 (1942), <a href="https://doi.org/10.1103/PhysRev.62.438">doi:10.1103/PhysRev.62.438</a>. Tensor-operator calculation of dⁿ terms; the parameters A, B, C.</li>
+    <li>G. Racah, “Theory of Complex Spectra. III,” Phys. Rev. 63, 367–382 (1943), <a href="https://doi.org/10.1103/PhysRev.63.367">doi:10.1103/PhysRev.63.367</a>. Seniority, which separates the two ²D terms of d³.</li>
+    <li>R. E. Trees, Phys. Rev. 83, 756 (1951) and Phys. Rev. 84, 1089 (1951), <a href="https://doi.org/10.1103/PhysRev.84.1089">doi:10.1103/PhysRev.84.1089</a>. The αL(L + 1) correction to term energies.</li>
+    <li>Y. Tanabe and S. Sugano, “On the Absorption Spectra of Complex Ions I, II,” J. Phys. Soc. Jpn. 9, 753–766 and 766–779 (1954), <a href="https://doi.org/10.1143/JPSJ.9.766">doi:10.1143/JPSJ.9.766</a>. Racah's B and C from free-ion spectra; d³ (Cr³⁺) in crystal fields.</li>
+    <li>I. G. Kaplan, <i>Symmetry of Many-Electron Systems</i> (Academic Press, 1975). Permutation-group pairing of spatial and spin symmetry (Young diagrams) that implements the Pauli principle.</li>
+    <li>J. Sugar and C. Corliss, “Atomic energy levels of the iron-period elements: potassium through nickel,” J. Phys. Chem. Ref. Data (1985); and A. Kramida, Yu. Ralchenko, J. Reader and NIST ASD Team, NIST Atomic Spectra Database (2024), <a href="https://doi.org/10.18434/T4W30F">doi:10.18434/T4W30F</a>. The V III levels used in route 3.</li>
+    <li>E. Knill, R. Laflamme and L. Viola, Phys. Rev. Lett. 84, 2525 (2000). Noiseless subsystems, the protection the multiplicity spaces carry.</li>
+    <li>E. Moreno-Pineda, C. Godfrin, F. Balestro, W. Wernsdorfer and M. Ruben, “Molecular spin qudits for quantum algorithms,” Chem. Soc. Rev. 47, 501–513 (2018); A. Chiesa et al., Rep. Prog. Phys. 87, 034501 (2024). Hardware context: multilevel spins used as qudits.</li>
+  </ol>
+  <p class="prose" style="margin-top:12px"><b>What this page adds.</b> The identification of <span class="m">E₄₇ = ker (C − 6I)(C − 30I)</span> on <span class="m">V₂⊗V₂⊗V₂</span> with the ²D and ²H terms of d³: the D multiplicity space (the protected ququint) splits 1 symmetric + 2 mixed, and Pauli keeps the two mixed copies, the two ²D terms; the H multiplicity space (the protected qubit) is exactly one mixed copy, the ²H term; and the clock pair of this site is a coherence between a ²D and a ²H state. I found no paper making this identification; the search was broad but not exhaustive.</p>
+</section>
+
+<section class="band" aria-labelledby="bnd-h">
+  <div class="eyebrow">Evidence boundary</div>
+  <h2 id="bnd-h">Scope of each statement</h2>
+  <p class="prose">The term structure and the parity checks are exact. The shapes are angular densities only: no radial function, no spin–orbit coupling, and J-averaged terms. The carrier treats the three d factors as distinguishable; for three electrons, Pauli keeps 120 states, 80 in doublet terms and 40 in quartet terms, and removes the symmetric D copy. The fit to V III is the single-configuration Racah model, with and without the Trees correction; its residuals are reported, not hidden. Using these terms of a real ion as a register is a hardware question this page does not settle.</p>
+</section>
+
+<footer>
+  <a href="../">The Quantum Clock</a> · <a href="../collective/">Collective noise</a> ·
+  <a href="https://github.com/nicholaskouns-create/Time/blob/main/engine/orbitals.js">engine/orbitals.js</a> ·
+  <a href="https://github.com/nicholaskouns-create/Time/blob/main/validation/d3_orbital_parity.py">validation/d3_orbital_parity.py</a> ·
+  <a href="../data/orbitals-parity.json">parity data</a>
+</footer>
+</div>
+
+<script type="module">
+import { OrbitalCarrier, blockDensity, density, referenceDensity, LETTERS } from '../engine/orbitals.js';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const row = (k, v, cls = '') => `<div class="row ${cls}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+const oc = new OrbitalCarrier();
+const C_OF = L => { const l = LETTERS.indexOf(L); return l * (l + 1); };
+
+// ---------- choices ----------
+const E47 = [{ id: 'H', L: 'H', kind: 'mixed', label: '²H · C = 30', note: 'the ²H term: the whole H multiplicity space, the protected qubit' },
+             { id: 'D', L: 'D', kind: 'mixed', label: '²D pair · C = 6', note: 'both ²D terms together: the two mixed copies of D' }];
+const OTHER = [{ id: 'F4', L: 'F', kind: 'antisymmetric', label: '⁴F (ground)' }, { id: 'P4', L: 'P', kind: 'antisymmetric', label: '⁴P' }, { id: 'G2', L: 'G', kind: 'mixed', label: '²G' },
+               { id: 'F2', L: 'F', kind: 'mixed', label: '²F' }, { id: 'P2', L: 'P', kind: 'mixed', label: '²P' },
+               { id: 'Ds', L: 'D', kind: 'symmetric', label: 'D symmetric · removed by Pauli', forbid: true, note: 'the symmetric D copy: inside E₄₇ and the protected ququint, absent from a d³ ion' }];
+const REF = ['d_z²', 'd_xz', 'd_yz', 'd_xy', 'd_x²−y²'].map(n => ({ id: n, ref: n, label: n.replace('d_', 'd') }));
+let sel = E47[0];
+const chip = (c, extra = '') => `<button type="button" class="${extra}" data-id="${c.id}" aria-pressed="false">${c.label}</button>`;
+$('chipsE').innerHTML = E47.map(c => chip(c, 'e47')).join('');
+$('chipsO').innerHTML = OTHER.map(c => chip(c, c.forbid ? 'forbid' : '')).join('');
+$('chipsR').innerHTML = REF.map(c => chip(c)).join('');
+const ALL = [...E47, ...OTHER, ...REF];
+
+// ---------- density on a mesh ----------
+const NT = 44, NP = 88;
+function mesh() {
+  let f;
+  if (sel.ref) f = (t, p) => referenceDensity(sel.ref, t, p);
+  else {
+    const Lv = LETTERS.indexOf(sel.L), M = Math.min(+$('mSel').value, Lv), r = blockDensity(oc.states(sel.L, sel.kind, M, $('realSel').value === '1'));
+    f = (t, p) => density(r, t, p);
+  }
+  const R = []; let mx = 0, mn = Infinity;
+  for (let i = 0; i <= NT; i++) { const t = i * Math.PI / NT, rowv = []; for (let j = 0; j <= NP; j++) { const p = j * 2 * Math.PI / NP, v = Math.max(0, f(t, p)); rowv.push(v); mx = Math.max(mx, v); mn = Math.min(mn, v); } R.push(rowv); }
+  if ($('radSel').value === 'c' && mx - mn > 1e-9) { for (const r of R) for (let j = 0; j < r.length; j++) r[j] -= mn; mx -= mn; }
+  return { R, mx };
+}
+let M_ = null, yaw = 0.6, pitch = 0.42, drag = null;
+const cv = $('orb');
+function draw() {
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr;
+  const g = cv.getContext('2d'); g.scale(dpr, dpr); g.fillStyle = '#103b3c'; g.fillRect(0, 0, w, h);
+  if (!M_) return;
+  const { R, mx } = M_, sc = 0.44 * Math.min(w, h), cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const P = (i, j) => { const t = i * Math.PI / NT, p = j * 2 * Math.PI / NP, r = R[i][j] / mx; let x = r * Math.sin(t) * Math.cos(p), y = r * Math.sin(t) * Math.sin(p), z = r * Math.cos(t);
+    const x1 = cy * x - sy * y, y1 = sy * x + cy * y; const y2 = cp * y1 - sp * z, z2 = sp * y1 + cp * z; return [x1, y2, z2]; };
+  const pts = []; for (let i = 0; i <= NT; i++) { const r = []; for (let j = 0; j <= NP; j++) r.push(P(i, j)); pts.push(r); }
+  const quads = [];
+  for (let i = 0; i < NT; i++) for (let j = 0; j < NP; j++) {
+    const a = pts[i][j], b = pts[i + 1][j], c = pts[i + 1][j + 1], d = pts[i][j + 1];
+    const ux = c[0] - a[0], uy = c[1] - a[1], uz = c[2] - a[2], vx = d[0] - b[0], vy = d[1] - b[1], vz = d[2] - b[2];
+    let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const nn = Math.hypot(nx, ny, nz) || 1;
+    const depth = (a[1] + b[1] + c[1] + d[1]) / 4, rad = (R[i][j] + R[i + 1][j + 1]) / (2 * mx);
+    quads.push([depth, a, b, c, d, Math.abs((nx * -0.35 + ny * -0.55 + nz * 0.76) / nn), rad]);
+  }
+  quads.sort((p, q) => q[0] - p[0]);
+  const X = q => w / 2 + sc * q[0], Y = q => h / 2 - sc * q[2];
+  for (const [, a, b, c, d, lum, rad] of quads) {
+    if (rad < 0.004) continue;
+    const L = 0.28 + 0.72 * lum, mint = [153, 244, 204], apr = [255, 173, 104], mix = Math.min(1, rad * 1.1);
+    const col = mint.map((m, k) => Math.round((apr[k] * (1 - mix) + m * mix) * L));
+    g.fillStyle = `rgb(${col[0]},${col[1]},${col[2]})`; g.beginPath(); g.moveTo(X(a), Y(a)); g.lineTo(X(b), Y(b)); g.lineTo(X(c), Y(c)); g.lineTo(X(d), Y(d)); g.closePath(); g.fill();
+  }
+  g.fillStyle = 'rgba(246,244,237,.86)'; g.font = '500 13px "IBM Plex Mono", monospace'; g.fillText(sel.label, 14, 24); g.fillText('z ↑', 14, h - 14);
+}
+function update() {
+  ALL.forEach(c => { const b = document.querySelector(`[data-id="${CSS.escape(c.id)}"]`); if (b) b.setAttribute('aria-pressed', String(c === sel)); });
+  const Lv = sel.ref ? 2 : LETTERS.indexOf(sel.L); $('mSel').max = String(Lv); $('mSel').disabled = !!sel.ref; $('realSel').disabled = !!sel.ref;
+  if (+$('mSel').value > Lv) $('mSel').value = String(Lv);
+  $('mOut').textContent = sel.ref ? '—' : $('mSel').value;
+  M_ = mesh(); draw();
+  if (sel.ref) { $('viewRows').innerHTML = row('orbital', `${esc(sel.label)}<small>one d orbital, |real Y₂ᵐ combination|²: a single factor of V₂</small>`); return; }
+  const copies = oc.blocks[sel.L][sel.kind].length, mult = oc.split[sel.L].multiplicity;
+  $('viewRows').innerHTML = row('sector', `L = ${LETTERS.indexOf(sel.L)} · C = ${C_OF(sel.L)}${oc.inE47(sel.L) ? ' · inside E₄₇' : ''}<small>${esc(sel.note || 'a d³ term outside E₄₇')}</small>`, oc.inE47(sel.L) ? 'ok' : '')
+    + row('S₃ part', `${sel.kind} · ${copies} of the ${mult} multiplicity directions<small>${sel.kind === 'symmetric' ? 'no spin partner: Pauli removes it' : sel.kind === 'mixed' ? 'pairs with spin ½: a doublet term' : 'pairs with spin 3/2: a quartet term'}</small>`, sel.forbid ? '' : 'gold');
+}
+document.addEventListener('click', e => { const b = e.target.closest('.chips button'); if (!b) return; sel = ALL.find(c => c.id === b.dataset.id); update(); });
+$('mSel').addEventListener('input', update); $('realSel').addEventListener('change', update); $('radSel').addEventListener('change', update);
+cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY, yaw, pitch]; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
+cv.addEventListener('pointermove', e => { if (!drag) return; yaw = drag[2] + (e.clientX - drag[0]) * 0.01; pitch = Math.max(-1.5, Math.min(1.5, drag[3] + (e.clientY - drag[1]) * 0.01)); draw(); });
+cv.addEventListener('pointerup', () => { drag = null; cv.style.cursor = 'grab'; });
+window.addEventListener('resize', draw);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last = 0; function spin(t) { if (!drag && !still && t - last > 50) { yaw += 0.012; draw(); last = t; } requestAnimationFrame(spin); }
+update(); requestAnimationFrame(spin);
+
+// ---------- route 1 table ----------
+const terms = oc.pauliTerms();
+$('splitTable').querySelector('tbody').innerHTML = LETTERS.split('').map((L, l) => { const s = oc.split[L], e = L === 'D' || L === 'H';
+  return `<tr><td${e ? ' class="ok"' : ''}>${L}${e ? ' · E₄₇' : ''}</td><td>${l * (l + 1)}</td><td>${s.multiplicity}</td><td>${s.symmetric}</td><td>${s.mixed}</td><td>${s.antisymmetric}</td></tr>`; }).join('');
+const TEXTBOOK = ['⁴F', '⁴P', '²H', '²G', '²F', '²D', '²D', '²P'];
+const same = [...terms].sort().join() === [...TEXTBOOK].sort().join();
+$('splitRows').innerHTML = row('terms Pauli keeps', `${terms.join(' · ')}<small>${same ? 'the d³ term list of Condon–Shortley and Racah' : 'does not match the d³ term list'}</small>`, same ? 'ok' : '')
+  + row('states', `${terms.reduce((s, t) => s + (t[0] === '⁴' ? 4 : 2) * (2 * LETTERS.indexOf(t[1]) + 1), 0)} of C(10, 3) = 120<small>(2S + 1)(2L + 1) summed over the kept terms</small>`, 'ok');
+
+// ---------- routes 2 and 3 from the committed reference values ----------
+fetch('../data/orbitals-parity.json').then(r => r.json()).then(P => {
+  const ck = P.checks, r2 = P.route2_fock_d3, r3 = P.route3_experiment_V_III, f = r3.fit_racah, t = r3.fit_racah_trees, sen = r3.seniority_of_2D_at_fit;
+  const rowsP = [
+    ['d³ term list from the S₃ split', '1 · carrier', terms.join(' '), same],
+    ['d³ term list from 120 determinants', '2 · Fock space', [...new Set(r2.terms.map(x => x.term.replace(/^2/, '²').replace(/^4/, '⁴')))].join(' ') + ' (²D twice)', ck.route2_terms_equal_textbook_d3_distinct && ck.route2_two_2D_terms],
+    ['states counted', '2 · Fock space', `${r2.states_counted} of ${r2.determinants}`, ck.route2_states_120],
+    ['Racah closed forms, all eight terms', '2 · Fock space', `max |E − closed form| = ${r2.closed_form_max_residual.toExponential(1)}`, ck.route2_closed_forms_reproduced],
+    ['the two ²D terms mix seniorities 1 and 3', '2 · Fock space', `Racah pair operator ⟨P†P⟩ = ${r2.terms.filter(x => x.term === '2D').map(x => x.pair_PdagP_per_state.toFixed(3)).join(' and ')} (sum 4)`, ck.route2_2D_pair_sum_is_4],
+    ['all eight terms observed', '3 · V III', r3.order_observed.join(' < '), ck.route3_8_terms_observed],
+    ['lower ²D is mostly seniority 3, as NIST labels it (a ²D₂)', '3 · V III', `${(100 * sen[0].weight_seniority_3).toFixed(1)} % seniority 3 at the fitted B, C`, ck.route3_lower_2D_mostly_seniority_3_as_NIST_labels],
+    ['²P and ²H, degenerate in the Racah model, lie close', '3 · V III', `${Math.abs(r3['centroids_cm-1']['2P'] - r3['centroids_cm-1']['2H']).toFixed(0)} cm⁻¹ apart`, ck.route3_observed_order_P_H_neighbours],
+    ['E₄₇ sectors: D = 1 symmetric + 2 mixed, H = 1 mixed', '1 · carrier', 'D: 1 + 2·2 = 5 · H: 1·2 = 2', ck.E47_D_is_one_symmetric_two_mixed && ck.E47_H_is_one_mixed_copy],
+  ];
+  $('parTable').querySelector('tbody').innerHTML = rowsP.map(([a, b, c, ok]) => `<tr><td>${a}</td><td>${b}</td><td>${esc(c)}</td><td class="${ok ? 'ok' : 'no'}">${ok ? 'PASS' : 'FAIL'}</td></tr>`).join('');
+  const n = rowsP.filter(x => x[3]).length;
+  $('certLine').innerHTML = `<span class="pill ${n === rowsP.length ? 'ok' : 'no'}">${n}/${rowsP.length} PASS</span> parity ${P.id} · routes 1 in this browser, 2 and 3 from <a href="../data/orbitals-parity.json">the committed reference values</a>`;
+  // bars
+  const cen = r3['centroids_cm-1'], max = Math.max(...Object.values(cen)) * 1.04, order = Object.keys(cen).sort((a, b) => cen[a] - cen[b]);
+  const res = t['residuals_cm-1'], lab = k => k.replace('2D(seniority 3)', '²D (v = 3)').replace('2D(seniority 1)', '²D (v = 1)').replace(/^2/, '²').replace(/^4/, '⁴');
+  $('bars').innerHTML = order.map(k => { const e = k.startsWith('2D') || k === '2H', fit = cen[k] - res[k];
+    return `<div class="bar ${e ? 'e47' : ''}"><span class="k">${lab(k)}${e ? ' · E₄₇' : ''}</span><span class="track"><span class="obs" style="width:${(100 * cen[k] / max).toFixed(2)}%"></span><span class="fit" style="left:calc(${(100 * fit / max).toFixed(2)}% - 1px)"></span></span><span>${Math.round(cen[k]).toLocaleString('en')}</span></div>`; }).join('');
+  $('fitNote').textContent = `Racah fit: B = ${f['B_cm-1'].toFixed(0)} cm⁻¹, C/B = ${f.C_over_B.toFixed(2)}, rms ${f['rms_cm-1'].toFixed(0)} cm⁻¹ (3 parameters). With the Trees correction αL(L+1): B = ${t['B_cm-1'].toFixed(0)} cm⁻¹, C/B = ${t.C_over_B.toFixed(2)}, α = ${t['alpha_cm-1'].toFixed(0)} cm⁻¹, rms ${t['rms_cm-1'].toFixed(0)} cm⁻¹ (4 parameters, 8 terms). Source: ${r3.source}.`;
+  const gap = cen['2H'] - cen['2D(seniority 3)'];
+  $('ionRows').innerHTML = row('C = 6 · the ²D terms', `two terms, at ${Math.round(cen['2D(seniority 3)']).toLocaleString('en')} and ${Math.round(cen['2D(seniority 1)']).toLocaleString('en')} cm⁻¹ in V III<small>the D multiplicity space is 5: one symmetric copy, which Pauli removes, and two mixed copies, which span the two ²D terms</small>`, 'ok')
+    + row('C = 30 · the ²H term', `one term, at ${Math.round(cen['2H']).toLocaleString('en')} cm⁻¹ in V III<small>the H multiplicity space is exactly one mixed copy: the protected qubit M₅ is the ²H term's S₃ pair</small>`, 'ok')
+    + row('the clock pair', `a coherence between a ²D state and a ²H state<small>in V III the lower ²D and the ²H centroids lie ${Math.round(gap)} cm⁻¹ apart</small>`, 'gold')
+    + row('outside E₄₇', `the ground term ⁴F, and ⁴P, ²G, ²F, ²P<small>the quartets are the antisymmetric parts of P and F; ²G, ²F, ²P are mixed parts of sectors that K does not select</small>`);
+}).catch(() => { $('certLine').innerHTML = '<span class="pill no">reference values not loaded</span>'; });
+</script>
+</body>
+</html>

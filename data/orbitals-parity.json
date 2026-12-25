@@ -1,0 +1,215 @@
+{
+ "id": "MC-QCLOCK-ORBITALS-PARITY-20261225-001",
+ "route1_carrier_S3": {
+  "S": {
+   "multiplicity": 1,
+   "symmetric": 1,
+   "mixed": 0,
+   "antisymmetric": 0
+  },
+  "P": {
+   "multiplicity": 3,
+   "symmetric": 0,
+   "mixed": 1,
+   "antisymmetric": 1
+  },
+  "D": {
+   "multiplicity": 5,
+   "symmetric": 1,
+   "mixed": 2,
+   "antisymmetric": 0
+  },
+  "F": {
+   "multiplicity": 4,
+   "symmetric": 1,
+   "mixed": 1,
+   "antisymmetric": 1
+  },
+  "G": {
+   "multiplicity": 3,
+   "symmetric": 1,
+   "mixed": 1,
+   "antisymmetric": 0
+  },
+  "H": {
+   "multiplicity": 2,
+   "symmetric": 0,
+   "mixed": 1,
+   "antisymmetric": 0
+  },
+  "I": {
+   "multiplicity": 1,
+   "symmetric": 1,
+   "mixed": 0,
+   "antisymmetric": 0
+  }
+ },
+ "route1_terms": [
+  "2D",
+  "2D",
+  "2F",
+  "2G",
+  "2H",
+  "2P",
+  "4F",
+  "4P"
+ ],
+ "route2_fock_d3": {
+  "test_parameters": {
+   "A": 0.7,
+   "B": 1.0,
+   "C": 4.3
+  },
+  "terms": [
+   {
+    "term": "4F",
+    "energy": -12.9,
+    "closed_form": -12.9,
+    "states": 28,
+    "pair_PdagP_per_state": 2.9582283945787943e-31
+   },
+   {
+    "term": "4P",
+    "energy": 2.1,
+    "closed_form": 2.0999999999999996,
+    "states": 12,
+    "pair_PdagP_per_state": 2.470737007055497e-29
+   },
+   {
+    "term": "2G",
+    "energy": 4.0,
+    "closed_form": 3.9999999999999982,
+    "states": 18,
+    "pair_PdagP_per_state": 2.3665827156630354e-30
+   },
+   {
+    "term": "2P",
+    "energy": 9.0,
+    "closed_form": 8.999999999999998,
+    "states": 6,
+    "pair_PdagP_per_state": 6.717643646022679e-31
+   },
+   {
+    "term": "2H",
+    "energy": 9.0,
+    "closed_form": 8.999999999999998,
+    "states": 22,
+    "pair_PdagP_per_state": 1.553069907153867e-30
+   },
+   {
+    "term": "2D",
+    "energy": 11.2402765,
+    "closed_form": 11.240276499897817,
+    "states": 10,
+    "pair_PdagP_per_state": 0.7787823924802013
+   },
+   {
+    "term": "2D",
+    "energy": 45.9597235,
+    "closed_form": 45.959723500102186,
+    "states": 10,
+    "pair_PdagP_per_state": 3.2212176075197965
+   },
+   {
+    "term": "2F",
+    "energy": 24.0,
+    "closed_form": 24.0,
+    "states": 14,
+    "pair_PdagP_per_state": 1.7256332301709633e-31
+   }
+  ],
+  "determinants": 120,
+  "states_counted": 120,
+  "closed_form_max_residual": 1.0218315082966001e-10,
+  "seniority_2D": {
+   "lower": 0.7787823924802013,
+   "upper": 3.2212176075197965
+  }
+ },
+ "route3_experiment_V_III": {
+  "source": "NIST Atomic Spectra Database, V III (Kramida, Ralchenko, Reader and NIST ASD Team, DOI 10.18434/T4W30F), retrieved 25 December 2026",
+  "centroids_cm-1": {
+   "4F": 337.25,
+   "4P": 11667.75,
+   "2G": 12088.91111111111,
+   "2P": 15560.133333333331,
+   "2D(seniority 3)": 16357.02,
+   "2H": 16901.82727272727,
+   "2F": 27778.799999999996,
+   "2D(seniority 1)": 42308.92
+  },
+  "fit_racah": {
+   "B_cm-1": 769.0174651787727,
+   "C_cm-1": 2793.840450994481,
+   "C_over_B": 3.633,
+   "rms_cm-1": 533.1714518684391,
+   "residuals_cm-1": {
+    "4F": -145.9197265296334,
+    "4P": -350.6817042112234,
+    "2G": 148.1501708829419,
+    "2P": -225.71493278870003,
+    "2H": 1115.9790066052392,
+    "2F": 457.6897561963742,
+    "2D(seniority 3)": -726.2647487398644,
+    "2D(seniority 1)": -273.23782141511765
+   },
+   "parameters": 3
+  },
+  "fit_racah_trees": {
+   "B_cm-1": 793.4190699819876,
+   "C_cm-1": 2707.145866778542,
+   "C_over_B": 3.412,
+   "rms_cm-1": 202.82003257549695,
+   "residuals_cm-1": {
+    "4F": -120.37212204321668,
+    "4P": -102.99084430187031,
+    "2G": -134.3587531726098,
+    "2P": 428.4693085877607,
+    "2H": 123.29473106245496,
+    "2F": 157.68259805345224,
+    "2D(seniority 3)": -190.56515794933148,
+    "2D(seniority 1)": -161.15976023663825
+   },
+   "parameters": 4,
+   "alpha_cm-1": 58.81673274711591
+  },
+  "seniority_of_2D_at_fit": [
+   {
+    "energy_above_4F_cm-1": 16600.11502221059,
+    "weight_seniority_1": 0.22054781354308312,
+    "weight_seniority_3": 0.7794521864569168
+   },
+   {
+    "energy_above_4F_cm-1": 42098.98809488559,
+    "weight_seniority_1": 0.7794521864569166,
+    "weight_seniority_3": 0.2205478135430834
+   }
+  ],
+  "order_observed": [
+   "4F",
+   "4P",
+   "2G",
+   "2P",
+   "2D(seniority 3)",
+   "2H",
+   "2F",
+   "2D(seniority 1)"
+  ]
+ },
+ "checks": {
+  "route1_terms_equal_textbook_d3": true,
+  "route2_terms_equal_textbook_d3_distinct": true,
+  "route2_two_2D_terms": true,
+  "route2_states_120": true,
+  "route2_closed_forms_reproduced": true,
+  "route2_2D_pair_sum_is_4": true,
+  "route3_lower_2D_mostly_seniority_3_as_NIST_labels": true,
+  "route3_observed_order_P_H_neighbours": true,
+  "route3_8_terms_observed": true,
+  "E47_D_multiplicity_5": true,
+  "E47_H_multiplicity_2": true,
+  "E47_H_is_one_mixed_copy": true,
+  "E47_D_is_one_symmetric_two_mixed": true
+ },
+ "pass": true
+}
