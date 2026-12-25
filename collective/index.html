@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0d0b">
+<title>Collective noise and exchange · The Quantum Clock</title>
+<link rel="canonical" href="https://nicholaskouns-create.github.io/Time/collective/">
+<meta name="description" content="Two codes on one E47 carrier: the protected ququint survives every collective rotation, the clock hand survives leak and recovery. Exchange alone is a universal gate set on the ququint.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Quantum Clock">
+<meta property="og:title" content="Collective noise and exchange · The Quantum Clock">
+<meta property="og:description" content="The protected ququint of V₂⊗V₂⊗V₂ under collective noise, exchange-only gates, and the couplings between registers that keep the protection.">
+<meta property="og:url" content="https://nicholaskouns-create.github.io/Time/collective/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--ground:#f6f4ed;--slab:#eeeee5;--slab-2:#eeeee5;--rule:#e3e8df;--ink:#152727;--ink-2:#344c48;--ink-3:#4c615b;--gold:#8c471c;--gold-soft:rgba(140,71,28,.15);--gold-line:rgba(140,71,28,.5);--verd:#24603f;--verd-soft:rgba(36,96,63,.13);--rose:#a03240;
+  --serif:"EB Garamond","STIX Two Text",Garamond,"Iowan Old Style","Times New Roman",serif;--mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--ground)}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 1.1875rem/1.55 var(--serif);-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+sub{font-size:.68em;line-height:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{padding:clamp(24px,4vw,44px) 0 8px}
+.crumb{font:500 .72rem/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.crumb a{text-decoration:none}
+h1{margin:18px 0 6px;font:500 clamp(2.75rem,9vw,4.6rem)/1 var(--serif);letter-spacing:-.01em}
+.lead{max-width:62ch;margin:0;color:var(--ink-2);font-size:clamp(1.2rem,3.2vw,1.4rem)}
+section.band{margin:26px 0;padding:clamp(18px,3vw,28px);background:var(--slab);border:1px solid var(--rule);border-radius:16px}
+.eyebrow{font:500 .72rem/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+h2{margin:6px 0 10px;font:500 clamp(1.6rem,4.6vw,2.2rem)/1.15 var(--serif)}
+p.prose{max-width:66ch;margin:0 0 14px;color:var(--ink-2)}
+.m{font-family:var(--serif);font-style:italic;color:var(--ink)}
+.controls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin:6px 0 14px}
+label.f{display:grid;gap:6px;font:500 .8rem/1.3 var(--mono);letter-spacing:.04em;color:var(--ink-3)}
+input,select{background:var(--ground);color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:9px 12px;font:500 1rem/1.2 var(--mono);min-width:7.5em}
+input:focus,select:focus{outline:none;border-color:var(--gold-line);box-shadow:0 0 0 3px var(--gold-soft)}
+input[type=range]{padding:0;min-width:180px;accent-color:var(--gold)}
+button{appearance:none;border:1px solid var(--gold-line);background:var(--gold-soft);color:var(--gold);border-radius:999px;padding:9px 16px;font:500 .82rem/1 var(--mono);letter-spacing:.08em;cursor:pointer}
+button:hover{background:rgba(140,71,28,.24)}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:4px 16px;align-items:baseline;padding:10px 12px;background:var(--slab-2);border:1px solid var(--rule);border-radius:10px}
+.row .k{font:500 .8rem/1.35 var(--mono);letter-spacing:.02em;color:var(--ink-3)}
+.row .v{font:400 .92rem/1.45 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.row .v small{display:block;color:var(--ink-3);font-size:.8rem}
+.row.ok .v{color:var(--verd)}
+.row.gold .v{color:var(--gold)}
+.note{margin:12px 0 0;font:400 .84rem/1.5 var(--mono);color:var(--ink-3)}
+pre{margin:0;padding:12px;background:var(--ground);border:1px solid var(--rule);border-radius:10px;font:400 .8rem/1.5 var(--mono);color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere}
+footer{padding:18px 0 44px;font:400 .84rem/1.6 var(--mono);color:var(--ink-3)}
+@media (max-width:620px){.row{grid-template-columns:1fr}}
+</style>
+<style>
+canvas.plot{display:block;width:100%;height:280px;background:var(--ground);border:1px solid var(--rule);border-radius:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 4px;font:500 .78rem/1.4 var(--mono);color:var(--ink-3)}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.heat{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:330px}
+.heat div{aspect-ratio:1;border-radius:7px;border:1px solid var(--rule);display:grid;place-items:center;font:500 .72rem/1 var(--mono)}
+table.t{width:100%;border-collapse:collapse;font:400 .84rem/1.45 var(--mono)}
+table.t th{text-align:left;font-weight:500;color:var(--ink-3);padding:8px 8px;border-bottom:1px solid var(--rule)}
+table.t td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
+table.t td.ok{color:var(--verd)} table.t td.no{color:var(--rose)}
+.tablewrap{overflow-x:auto}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font:500 .72rem/1.4 var(--mono);letter-spacing:.08em}
+.pill.ok{background:var(--verd-soft);color:var(--verd)} .pill.run{background:var(--gold-soft);color:var(--gold)} .pill.no{background:rgba(160,50,64,.12);color:var(--rose)}
+</style>
+<link rel="icon" type="image/svg+xml" href="../assets/share/favicon.svg">
+<link rel="stylesheet" href="../spectral-folio.css">
+</head>
+<body>
+<div class="sf-imprint"><span>Nicholas Kouns</span><a href="https://nicholaskouns-create.github.io/E47-Kartekeya/interfaces/spectral-folio/">App Collection ↗</a></div>
+
+<div class="wrap">
+<header class="top">
+  <div class="crumb"><a href="../">The Quantum Clock</a> · Collective noise</div>
+  <h1>Collective noise and exchange</h1>
+  <p class="lead">Two codes live on the same carrier <span class="m">V₂⊗V₂⊗V₂</span>. The <b>protected ququint</b>, the five-dimensional multiplicity space of <span class="m">J = 2</span>, comes through every collective rotation unchanged. The <b>clock hand</b>, the phase between <span class="m">C = 6</span> and <span class="m">C = 30</span>, comes through leak and recovery unchanged. Exchange alone computes on the ququint without ever leaving its protection.</p>
+  <p class="note">Framework and E47 kernel: Nicholas Shane Kouns · collective-noise mode built with Claude (Anthropic), 25 December 2026</p>
+  <p class="note" id="certLine"><span class="pill run">running</span> certificate MC-QCLOCK-COLLECTIVE-20261225-001</p>
+</header>
+
+<section class="band" aria-labelledby="two-h">
+  <div class="eyebrow">E1 · computed in this browser · one random experiment</div>
+  <h2 id="two-h">Two codes under the same noise</h2>
+  <p class="prose">Each step draws a Haar-random rotation <span class="m">u ∈ SU(2)</span> and applies <span class="m">U = u⊗u⊗u</span> to three states at once: a random logical ququint in <span class="m">M₂</span> tensored with a random gauge state in <span class="m">R₂</span>; a random logical qubit in <span class="m">M₅</span> tensored with a random gauge state in <span class="m">R₅</span>; and the clock state <span class="m">(|a⟩ + |b⟩)/√2</span> of the Quantum Clock itself. The logical states are read back by tracing out the gauge factor. The clock is read by its own hand, <span class="m">κ = Tr(|a⟩⟨b|ρ)</span>.</p>
+  <div class="controls">
+    <label class="f">Rotations <input id="nRot" type="range" min="10" max="1000" step="10" value="300"></label>
+    <span class="note" id="nRotOut" style="margin:0">300</span>
+    <label class="f">Seed <input id="seed" type="number" value="47125"></label>
+    <button id="runBtn" type="button">Run</button>
+  </div>
+  <canvas class="plot" id="plotTwo" aria-label="Logical fidelities and clock coherence against the number of collective rotations"></canvas>
+  <div class="legend"><span><i style="background:var(--verd)"></i>ququint fidelity (M₂)</span><span><i style="background:repeating-linear-gradient(90deg,#9fd3b6 0 6px,transparent 6px 10px)"></i>qubit fidelity (M₅), on the same line</span><span><i style="background:var(--gold)"></i>clock |⟨κ⟩| / ½, mean over rotations</span><span><i style="background:rgba(140,71,28,.35)"></i>clock |κ| / ½, this rotation</span></div>
+  <div class="rows" id="twoRows"></div>
+  <p class="note">Why the hand goes: a collective rotation keeps each sector, but by Schur's lemma no operator commuting with it joins <span class="m">J = 2</span> to <span class="m">J = 5</span>. The coherence between them is not an invariant, so averaging over rotations removes it. The ququint sits inside one sector, where the rotation touches only the gauge factor.</p>
+</section>
+
+<section class="band" aria-labelledby="gate-h">
+  <div class="eyebrow">E1 · computed · exchange only</div>
+  <h2 id="gate-h">Exchange is the gate set</h2>
+  <p class="prose">The Heisenberg couplings <span class="m">J₁·J₂</span> and <span class="m">J₂·J₃</span> commute with every collective rotation. On each protected sector they act as <span class="m">X ⊗ I_R</span>: they move the logical state and leave the gauge factor alone. Together they generate all of <span class="m">u(5)</span> on the ququint and all of <span class="m">u(2)</span> on the qubit, so any logical gate is a sequence of exchange pulses.</p>
+  <div class="grid2">
+    <div>
+      <div class="controls">
+        <label class="f">t₁ · pulse of J₁·J₂ <input id="t1" type="range" min="0" max="6.2832" step="0.01" value="0.62"></label>
+        <label class="f">t₂ · pulse of J₂·J₃ <input id="t2" type="range" min="0" max="6.2832" step="0.01" value="1.10"></label>
+      </div>
+      <div class="heat" id="heat" aria-label="Magnitudes of the logical 5×5 gate"></div>
+      <p class="note">|U<sub>L</sub>|, the logical gate on M₂ from one pulse of each coupling, in the basis of highest weights.</p>
+    </div>
+    <div class="rows" id="gateRows"></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="cpl-h">
+  <div class="eyebrow">E1 · computed · two registers</div>
+  <h2 id="cpl-h">Couplings between registers</h2>
+  <p class="prose">With collective noise acting on each register, <span class="m">U_A ⊗ U_B</span>, a coupling keeps both protections exactly when it is built from operators that commute with each register's rotations. Products of exchange terms do. The clock network's couplings, the σ⁺σ⁻ exchange and the Ising ZZ between clock qubits, and the clock's own leak, do not: they are written on single states, not on whole sectors.</p>
+  <div class="tablewrap"><table class="t" id="cplTable"><thead><tr><th>coupling term</th><th>‖[O, J<sub>tot</sub>]‖</th><th>collective noise</th></tr></thead><tbody></tbody></table></div>
+  <p class="prose" style="margin-top:16px">The product coupling acts on the two logical ququints as <code>exp(−i t X⊗X)</code> with <span class="m">X</span> the logical block of <span class="m">J₁·J₂</span>. It entangles them. An entangling two-qudit gate together with all one-qudit gates is universal (Brylinski and Brylinski), so exchange inside registers and this product between them give a protected universal gate set.</p>
+  <div class="controls">
+    <label class="f">t · coupling time <input id="tE" type="range" min="0" max="3" step="0.01" value="0.40"></label>
+  </div>
+  <canvas class="plot" id="plotEnt" style="height:220px" aria-label="Linear entropy of one ququint after the coupling"></canvas>
+  <div class="rows" id="entRows" style="margin-top:10px"></div>
+</section>
+
+<section class="band" aria-labelledby="cert-h">
+  <div class="eyebrow">E0 · E1 · every claim, recomputed</div>
+  <h2 id="cert-h">Certificate</h2>
+  <p class="prose">The same engine runs here and in the repository's tests (<code>node --test tests/collective.test.js</code>). Each check records its residual and tolerance. This certificate stands beside the clock's own precision certificate and does not change it.</p>
+  <div class="controls"><button id="certBtn" type="button">Run again</button><button id="dlBtn" type="button" disabled>Download certificate</button></div>
+  <div class="rows" id="certRows"></div>
+</section>
+
+<section class="band" aria-labelledby="lit-h">
+  <div class="eyebrow">Literature · searched 25 December 2026</div>
+  <h2 id="lit-h">What is known, and what this adds</h2>
+  <p class="prose"><b>Known.</b> Noiseless subsystems for collective noise (Knill, Laflamme and Viola, Phys. Rev. Lett. 84, 2525, 2000; Zanardi, Phys. Rev. A 63, 012301, 2001). Exchange-only universal computation on encoded spin-½ qubits, three spins per qubit (DiVincenzo et al., Nature 408, 339, 2000; Bacon et al., 2000), and the general theory that exchange or other two-body interactions are universal on these encodings (Kempe, Bacon, Lidar and Whaley, Phys. Rev. A 63, 042307, 2001). Three-qudit noiseless encodings for SU(d) collective noise (Bishop and Byrd, <a href="https://arxiv.org/abs/0807.4194">arXiv:0807.4194</a>).</p>
+  <p class="prose"><b>What this page establishes.</b> The spin-2 instance under SU(2), on the carrier of the Kouns–Killion E47 framework: three spin-2 systems carry a protected ququint in <span class="m">M₂</span> and a protected qubit in <span class="m">M₅</span>; the multiplicity of spin <span class="m">j</span> in <span class="m">V_j^⊗3</span> is <span class="m">2j + 1</span>, so the logical system is a copy of one physical qudit; <span class="m">J₁·J₂</span> and <span class="m">J₂·J₃</span> generate <span class="m">u(5)</span> on it; and the clock hand of this site is shown to be the one code here that collective noise erases. I found no paper stating this spin-2 instance; it sits within the general theory above, and the search was not exhaustive.</p>
+</section>
+
+<section class="band" aria-labelledby="bnd-h">
+  <div class="eyebrow">Evidence boundary</div>
+  <h2 id="bnd-h">What this shows, and its noise model</h2>
+  <p class="prose">The noise model is defined on the carrier: collective rotations <span class="m">exp(−iθ n·J_tot)</span> of <span class="m">V₂⊗V₂⊗V₂</span>, one per register. Under it the ququint and the qubit are exact, and exchange computes on them exactly. The clock hand is protected by a different mechanism, the matched leak and recovery on the clock's main page, and that protection is unchanged here. Noise that acts on one spin-2 factor alone, or a seven-qubit register with independent qubit errors, is outside this model. This is a software model with exact arithmetic checks; no laboratory system is claimed.</p>
+</section>
+
+<footer>
+  <a href="../">The Quantum Clock</a> · <a href="../rational/">Rational dial</a> ·
+  <a href="https://github.com/nicholaskouns-create/Time/blob/main/engine/collective.js">engine/collective.js</a> ·
+  <a href="https://github.com/nicholaskouns-create/Time/blob/main/tests/collective.test.js">tests/collective.test.js</a> ·
+  <a href="https://nicholaskouns-create.github.io/matrix-quantum-simulator/">The Matrix</a>
+</footer>
+</div>
+
+<script type="module">
+import { collectiveCertificate, runTwoCodes, CollectiveRegister, logicalGate, entanglingEntropy, rng, randomState } from '../engine/collective.js';
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const fmt = (x, d = 3) => Math.abs(x) > 0 && Math.abs(x) < 1e-3 ? x.toExponential(2) : x.toFixed(d);
+const row = (k, v, cls = '') => `<div class="row ${cls}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+
+function plot(canvas, series, { ymin = 0, ymax = 1.05, xlabel = '', ylabel = '' } = {}) {
+  const dpr = window.devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
+  canvas.width = w * dpr; canvas.height = h * dpr; const g = canvas.getContext('2d'); g.scale(dpr, dpr);
+  const L = 46, R = 12, T = 12, B = 34, X = x => L + (x - series.x0) / (series.x1 - series.x0) * (w - L - R), Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * (h - T - B);
+  g.font = '500 11px "IBM Plex Mono", monospace'; g.fillStyle = css('--ink-3'); g.strokeStyle = css('--rule'); g.lineWidth = 1;
+  for (const t of series.yticks) { g.beginPath(); g.moveTo(L, Y(t)); g.lineTo(w - R, Y(t)); g.stroke(); g.fillText(String(t), 6, Y(t) + 4); }
+  g.fillText(xlabel, w - R - g.measureText(xlabel).width, h - 8); g.fillText(String(series.x0), L, h - 18); g.fillText(String(series.x1), w - R - g.measureText(String(series.x1)).width, h - 18);
+  if (ylabel) g.fillText(ylabel, L + 6, T + 12);
+  for (const s of series.lines) { g.strokeStyle = s.color; g.lineWidth = s.width || 2; g.setLineDash(s.dash || []); g.beginPath(); s.pts.forEach(([x, y], i) => i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y))); g.stroke(); }
+}
+
+let reg = null, cert = null;
+function runTwo() {
+  const N = +$('nRot').value, seed = +$('seed').value | 0, res = runTwoCodes({ rotations: N, seed, reg });
+  const k0 = res.kappa0, rows = res.rows;
+  plot($('plotTwo'), { x0: 0, x1: N, yticks: [0, 0.5, 1], lines: [
+    { color: 'rgba(140,71,28,.35)', width: 1.2, pts: [[0, 1], ...rows.map(r => [r.n, r.kappaSingle / k0])] },
+    { color: css('--gold'), width: 2.4, pts: [[0, 1], ...rows.map(r => [r.n, r.kappaAvg / k0])] },
+    { color: css('--verd'), width: 2.6, pts: [[0, 1], ...rows.map(r => [r.n, r.fQ])] },
+    { color: '#9fd3b6', width: 2, dash: [7, 5], pts: [[0, 1], ...rows.map(r => [r.n, r.fB])] },
+  ] }, { xlabel: 'collective rotations' });
+  const f = res.final;
+  $('twoRows').innerHTML = row('ququint in M₂', `fidelity ≥ 1 − ${(1 - res.fQmin).toExponential(1)}<small>the worst of all ${N} rotations</small>`, 'ok')
+    + row('qubit in M₅', `fidelity ≥ 1 − ${(1 - res.fBmin).toExponential(1)}<small>the same rotations</small>`, 'ok')
+    + row('clock hand', `|⟨κ⟩| = ${fmt(f.kappaAvg, 4)}, down from ${fmt(k0, 4)}<small>sampling floor ≈ ½/√N = ${fmt(0.5 / Math.sqrt(N), 4)}</small>`, 'gold');
+}
+
+function runGate() {
+  const B = cert.blocks[2], U = logicalGate([B[0].X, B[1].X], [+$('t1').value, +$('t2').value]);
+  const ink = css('--verd');
+  $('heat').innerHTML = Array.from({ length: 25 }, (_, t) => { const m = Math.hypot(U.re[t], U.im[t]); return `<div style="background:rgba(36,96,63,${(0.06 + 0.9 * m * m).toFixed(3)});color:${m > 0.62 ? '#fff' : ink}">${m.toFixed(2)}</div>`; }).join('');
+  const c = id => cert.checks.find(k => k.id === id);
+  $('gateRows').innerHTML = row('Lie closure', `${c('Q8').value.replace(' · ', ' of 25 on M₂ · ')} of 4 on M₅<small>u(5) and u(2): every logical gate is reachable</small>`, 'ok')
+    + row('commutes with U', `${c('Q6').residual.toExponential(1)}<small>‖[J_a·J_b, J_tot]‖ on the carrier</small>`, 'ok')
+    + row('acts as X ⊗ I_R', `${c('Q7').residual.toExponential(1)}<small>the gauge factor never moves</small>`, 'ok')
+    + row('pulse on a state', `${c('Q9').residual.toExponential(1)}<small>e^(−0.37 i J₁·J₂) and a random U commute on an encoded ququint</small>`, 'ok');
+}
+
+function runEnt() {
+  const X = cert.blocks[2][0].X, r = rng(47), psi = randomState(5, r), phi = randomState(5, r), ts = Array.from({ length: 151 }, (_, i) => i * 0.02);
+  const pts = ts.map(t => [t, entanglingEntropy(X, t, psi, phi)]), t = +$('tE').value, S = entanglingEntropy(X, t, psi, phi);
+  plot($('plotEnt'), { x0: 0, x1: 3, yticks: [0, 0.4, 0.8], lines: [
+    { color: css('--rule'), width: 1, pts: [[t, 0], [t, 0.82]] },
+    { color: css('--gold'), width: 2.4, pts }] }, { ymax: 0.85, xlabel: 't', ylabel: 'linear entropy of one ququint (max 4/5)' });
+  $('entRows').innerHTML = row(`t = ${t.toFixed(2)}`, `linear entropy ${S.toFixed(4)}<small>0 is a product state, 0.8 is maximal for two ququints</small>`, S > 1e-3 ? 'gold' : '');
+}
+
+function showCert() {
+  $('certRows').innerHTML = cert.checks.map(c => `<div class="row ${c.pass ? 'ok' : ''}"><div class="k">${c.id} · <span class="pill ${c.pass ? 'ok' : 'no'}">${c.pass ? 'PASS' : 'FAIL'}</span></div><div class="v" style="color:var(--ink-2)">${c.title}<small>residual ${c.residual.toExponential(2)} · tolerance ${c.tol}${typeof c.value === 'number' ? ` · value ${fmt(c.value, 6)}` : ''}</small></div></div>`).join('');
+  const n = cert.checks.filter(c => c.pass).length;
+  $('certLine').innerHTML = `<span class="pill ${cert.pass ? 'ok' : 'no'}">${n}/${cert.checks.length} ${cert.pass ? 'PASS' : 'FAIL'}</span> certificate ${cert.id} · ${cert.ms} ms in this browser · <a href="#cert-h">see every check</a>`;
+  const q10 = cert.checks.find(c => c.id === 'Q10');
+  $('cplTable').querySelector('tbody').innerHTML = q10.couplings.map(c => `<tr><td>${c.name.replace(/_([AB])/g, '<sub>$1</sub>')}</td><td style="white-space:nowrap">${c.commutator.toExponential(1)}</td><td class="${c.keeps ? 'ok' : 'no'}">${c.keeps ? 'keeps the protection' : 'breaks it'}</td></tr>`).join('');
+  $('dlBtn').disabled = false;
+}
+
+function boot() {
+  cert = collectiveCertificate(); reg = new CollectiveRegister();
+  showCert(); runTwo(); runGate(); runEnt();
+}
+$('nRot').addEventListener('input', () => { $('nRotOut').textContent = $('nRot').value; });
+$('runBtn').addEventListener('click', runTwo);
+['t1', 't2'].forEach(id => $(id).addEventListener('input', runGate));
+$('tE').addEventListener('input', runEnt);
+$('certBtn').addEventListener('click', () => { cert = collectiveCertificate({ seed: (Math.random() * 1e9) | 0 }); showCert(); });
+$('dlBtn').addEventListener('click', () => {
+  const { blocks, ...rest } = cert, blob = new Blob([JSON.stringify({ ...rest, generated: new Date().toISOString(), engine: 'engine/collective.js' }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${cert.id}.json`; a.click(); URL.revokeObjectURL(a.href);
+});
+window.addEventListener('resize', () => { if (cert) { runTwo(); runEnt(); } });
+setTimeout(boot, 30);
+</script>
+</body>
+</html>
