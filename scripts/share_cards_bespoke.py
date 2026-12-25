@@ -187,6 +187,16 @@ def panel_orbitals(d):
         poly(d, pts, col, 2.4)
     f = sans(15); d.text(P(CX - 150, CY + 150), 'd_z² · d_xz · d_x²−y²  (V₂ = d shell)', font=f, fill=MINT)
 
+def panel_protocol(d):
+    # the three references and the ratio: p_A = 1, p_C = 47/125, p_B = 0
+    base, top, w = CY + 110, CY - 120, 64
+    for k, (v, col, lab) in enumerate(((1.0, MINT, 'A'), (47 / 125, APRICOT, 'C'), (0.0, DIM, 'B'))):
+        x = CX - 130 + k * 96; h = max(3, v * (base - top))
+        d.rectangle((S * x, S * (base - h), S * (x + w), S * base), fill=col)
+        f = sans(15); t = f'p_{lab} = {v:.3f}'.replace('1.000', '1').replace('0.000', '0')
+        d.text(P(x + w / 2 - d.textlength(t, font=f) / S / 2, base - h - 24), t, font=f, fill=PAPER)
+    f = sans(15); d.text(P(CX - 150, CY + 140), 'R = (p_C − p_B)/(p_A − p_B) = 47/125', font=f, fill=MINT)
+
 # ---------- pages ----------
 PAGES = [
     ('index.html', 'quantum-clock', 'The Quantum Clock', 'A qubit inside the 47-dimensional sector of V₂⊗³ that reads its own proper time and keeps it exactly through leak and recovery.', 'ONE TICK = T', panel_clock,
@@ -209,6 +219,8 @@ PAGES = [
      'The bound (15/17)ⁿ to 220 steps and the 47 | 78 dimension split'),
     ('orbitals/index.html', 'orbitals', 'E₄₇ is the ²D and ²H terms of the d³ shell', 'The carrier drawn as d-orbital charge clouds, checked three ways: the carrier, 120 Slater determinants, and the V III spectrum.', '²D · ²H', panel_orbitals,
      'Polar outlines of real d orbitals: each spin-2 factor of the carrier is the d shell'),
+    ('trapped-ion/index.html', 'trapped-ion', 'Measuring Ωc = 47/125 on three trapped ions', 'Three reference states, one measurement built from exchange, and a ratio that cancels preparation, gate and readout noise.', 'THREE IONS · FIVE LEVELS', panel_protocol,
+     'The three reference probabilities 1, 0.376 and 0, and the self-calibrating ratio'),
 ]
 
 def set_or_add(s, key, value, attr):
